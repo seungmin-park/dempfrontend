@@ -272,7 +272,7 @@ export default defineComponent({
 }
 .job-card:hover { transform: translateY(-4px); border-color: var(--muted); box-shadow: 0 6px 20px #234c6a0a; }
 .job-card:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
-.job-card-content { display: grid; gap: 12px; padding: 16px; }
+.job-card-content { display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; padding: 16px; }
 .job-card-heading { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .item-image-box {
   flex: 0 0 56px;
@@ -291,7 +291,7 @@ export default defineComponent({
 .announcement-audience { margin: 0; }
 .job-stack { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
 .education-card-facts { margin: 0; gap: 8px 12px; overflow-wrap: anywhere; }
-.job-card-facts { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; line-height: 1.5; color: var(--meta); }
+.job-card-facts { margin-top: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; line-height: 1.5; color: var(--meta); }
 .job-card-facts:empty { display: none; }
 .job-deadline.is-urgent { color: var(--danger); font-weight: 650; }
 </style>
