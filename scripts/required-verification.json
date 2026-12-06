@@ -16,7 +16,7 @@
     "tests/unit/AnnouncementRichEditor.spec.js",
     "tests/unit/AnnouncementScroll.spec.js",
     "tests/unit/AnnouncementWrite.spec.js",
-    "tests/unit/CiVerification.spec.js",
+    "tests/unit/CiVerification.spec.js","tests/unit/VerifySummary.spec.js",
     "tests/unit/VerificationSource.spec.js",
     "tests/unit/CompensationFields.spec.js",
     "tests/unit/ContentPresentation.spec.js",

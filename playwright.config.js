@@ -6,6 +6,7 @@ const baseURL = `http://127.0.0.1:${Number(port)}`;
 const devPort = process.env.DEMP_DEV_E2E_PORT ?? '5051';
 if (!/^\d+$/.test(devPort) || Number(devPort) < 1 || Number(devPort) > 65535 || Number(devPort) === Number(port)) throw new Error('Invalid DEMP_DEV_E2E_PORT');
 const devURL = `http://127.0.0.1:${Number(devPort)}`;
+const ci = Boolean(process.env.CI && !['false', '0'].includes(process.env.CI)) || process.env.GITHUB_ACTIONS === 'true';
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -14,7 +15,8 @@ export default defineConfig({
     { name: 'production', use: { baseURL } },
     { name: 'development', use: { baseURL: devURL } },
   ],
-  reporter: [['list'], ['json', { outputFile: '.verification/e2e.json' }], ['html', { open: 'never' }]],
+  // In CI the github reporter also annotates each failing test line on the PR.
+  reporter: [['list'], ['json', { outputFile: '.verification/e2e.json' }], ['html', { open: 'never' }], ...(ci ? [['github']] : [])],
   use: {
     baseURL,
     browserName: 'chromium',
