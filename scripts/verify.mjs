@@ -1,10 +1,11 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:net';
-import { readFileSync, mkdirSync, rmSync, writeFileSync, createWriteStream } from 'node:fs';
+import { readFileSync, mkdirSync, rmSync, writeFileSync, appendFileSync, existsSync, createWriteStream } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateUnitReport, validateBrowserReport, validateBuild } from './verify-results.mjs';
 import { captureSource, assertSource } from './verification-source.mjs';
+import { failedTests, renderVerifySummary, stepAnnotation } from './verify-summary.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
@@ -19,7 +20,8 @@ const summary = { head: execFileSync('git', ['--no-replace-objects', 'rev-parse'
 let source;
 async function run(name, command, arguments_, env = {}) {
   assertSource(source, root, ci);
-  console.log(`\nVERIFY: ${name}`);
+  console.log(`\n${ci ? '::group::' : ''}VERIFY: ${name}`);
+  const startedAt = Date.now();
   const log = createWriteStream(join(reports, `${name}.log`));
   await new Promise((resolve, reject) => {
     const child = spawn(command, arguments_, { cwd: root, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -28,7 +30,8 @@ async function run(name, command, arguments_, env = {}) {
     }
     child.on('error', error => { log.end(); reject(error); });
     child.on('close', (code, signal) => {
-      log.end(); summary.steps.push({ name, command, arguments: arguments_, exitCode: code, signal });
+      log.end(); summary.steps.push({ name, command, arguments: arguments_, exitCode: code, signal, durationMs: Date.now() - startedAt });
+      if (ci) console.log('::endgroup::');
       code === 0 ? resolve() : reject(new Error(`${name} failed: exit ${code}, signal ${signal}`));
     });
   });
@@ -70,4 +73,18 @@ try {
 } finally {
   summary.finishedAt = new Date().toISOString();
   writeFileSync(join(reports, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  if (ci) reportToGitHub();
+}
+
+/** Surfaces the result on the CI run page; formatting failures never change the verify outcome. */
+function reportToGitHub() {
+  try {
+    const failedStep = summary.steps.find(step => step.exitCode !== 0);
+    if (!summary.success) console.log(stepAnnotation(failedStep?.name ?? 'result', summary.error ?? 'verify failed'));
+    if (!process.env.GITHUB_STEP_SUMMARY) return;
+    const report = name => existsSync(join(reports, name)) ? JSON.parse(readFileSync(join(reports, name), 'utf8')) : null;
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, renderVerifySummary(summary, failedTests(report('unit.json'), report('e2e.json'), root)));
+  } catch (error) {
+    console.warn(`Could not write the CI summary: ${error.message}`);
+  }
 }
