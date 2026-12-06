@@ -2,9 +2,8 @@
   <BookmarkScope :ids="!loading && !error ? [Number($route.params.itemId)] : []" :token="$store.state.Login.token" :username="$store.state.Login.username" :intent-id="!loading && !error ? queryText($route?.query?.saveAnnouncement) : ''" @login="loginToSave" @consume-intent="consumeSaveIntent" v-slot="bookmarks">
   <AsyncState :loading="loading" :error="error" @retry="loadAnnouncementDetail" />
   <article v-if="!loading && !error" class="job-detail">
-    <header class="job-detail-heading"><div class="company-logo"><CompanyImage :src="announcement.image" /></div><AnnouncementAudience :announcement="announcement" /><h1>{{ announcement.title }}</h1><p>{{ announcement.company }}</p><p v-if="typeof announcement.hits === 'number'" class="job-view-count" aria-label="공고 조회수">조회 {{ announcement.hits.toLocaleString() }}</p></header>
-    <BookmarkButton :saved="bookmarks.saved(Number($route.params.itemId))" :busy="bookmarks.busy(Number($route.params.itemId))" :enabled="bookmarks.enabled(Number($route.params.itemId))" :error="bookmarks.error(Number($route.params.itemId))" @toggle="bookmarks.toggle(Number($route.params.itemId))" />
-    <p aria-label="현재 모집 상태" aria-live="polite">{{ recruitmentLabels[currentRecruitmentState] }}</p>
+    <header class="job-detail-heading"><div class="company-logo"><CompanyImage :src="announcement.image" /></div><AnnouncementAudience :announcement="announcement"><span class="audience-badge recruitment-badge" :data-state="currentRecruitmentState" aria-label="현재 모집 상태" aria-live="polite">{{ recruitmentLabels[currentRecruitmentState] }}</span></AnnouncementAudience><h1>{{ announcement.title }}</h1><p>{{ announcement.company }}</p><p v-if="typeof announcement.hits === 'number'" class="job-view-count" aria-label="공고 조회수">조회 {{ announcement.hits.toLocaleString() }}</p>
+      <BookmarkButton class="detail-bookmark" :saved="bookmarks.saved(Number($route.params.itemId))" :busy="bookmarks.busy(Number($route.params.itemId))" :enabled="bookmarks.enabled(Number($route.params.itemId))" :error="bookmarks.error(Number($route.params.itemId))" @toggle="bookmarks.toggle(Number($route.params.itemId))" /></header>
     <dl class="detail-facts">
       <div><dt>직무</dt><dd>{{ formatPosition(announcement.position) }}</dd></div>
       <div v-if="announcement.type === 'EMP'"><dt>급여</dt><dd>{{ formatSalary(announcement) }}</dd></div>
@@ -126,6 +125,11 @@ export default defineComponent({
 </script>
 
 <style scoped>
+/* The current recruitment state reads as one more badge beside audience and employment type. */
+.recruitment-badge { background: #f1f5f9; color: #475569; }
+.recruitment-badge[data-state="OPEN"] { background: #dcfce7; color: #166534; }
+.recruitment-badge[data-state="UPCOMING"] { background: #dbeafe; color: #1e40af; }
+.detail-bookmark { margin-top: 20px; }
 .detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
 .detail-facts dt { font-size: 12px; color: var(--meta); margin-bottom: 4px; }
 .detail-facts dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
