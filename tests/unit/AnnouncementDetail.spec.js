@@ -43,6 +43,9 @@ test('공고 상세의 기간·금액·회사·본문을 평면 응답 계약으
   expect(wrapper.get('[aria-label="공고 조회수"]').text()).toBe('조회 12');
   expect(wrapper.get('[aria-label="모집 구분"]').text()).toBe('신입·경력');
   expect(wrapper.get('.announcement-audience').text()).toContain('3년 이하');
+  expect(wrapper.get('.announcement-audience').element.children.length).toBeGreaterThan(0);
+  expect([...wrapper.get('.announcement-audience').element.children].every(child => child.classList.contains('audience-badge'))).toBe(true);
+  expect(wrapper.get('[aria-label="경력 범위"]').text()).toBe('3년 이하');
   expect(wrapper.get('.detail-announce-content').text()).toContain('설명');
   const apply = wrapper.get('.apply-bar a');
   expect(apply.attributes('href')).toBe('https://example.com/jobs/1');
@@ -59,6 +62,12 @@ test('수동 마감 공고는 지원 대신 원문 확인을 안내하고 오류
   } } });
   await flushPromises();
   expect(wrapper.get('.apply-bar').text()).toContain('모집이 종료');
+  const status = wrapper.get('.announcement-audience [aria-label="현재 모집 상태"]');
+  expect(status.text()).toBe('모집 마감');
+  expect(status.classes()).toEqual(expect.arrayContaining(['audience-badge', 'recruitment-badge']));
+  expect(status.attributes('data-state')).toBe('CLOSED');
+  expect(wrapper.get('.announcement-audience').findAll('.audience-badge').at(-1).text()).toBe('모집 마감');
+  expect(wrapper.find('.job-detail-heading .bookmark-button').exists()).toBe(true);
   expect(wrapper.get('.apply-bar a').text()).toBe('원문 확인');
   await wrapper.get('[aria-label="공고 오류 내용"]').setValue('원문 링크가 변경되었습니다');
   await wrapper.get('[data-test="report-form"]').trigger('submit'); await flushPromises();
