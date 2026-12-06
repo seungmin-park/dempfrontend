@@ -66,12 +66,18 @@ test('실패 단계 주석은 GitHub 명령 형식에 맞춰 특수 문자를 es
   expect(stepAnnotation('unit', 'unit failed: 100%\nexit 1')).toBe('::error title=verify unit 단계 실패::unit failed: 100%25%0Aexit 1');
 });
 
+// Both variables are set explicitly: GitHub Actions always exports GITHUB_ACTIONS=true, so a test that only
+// clears CI would still see a CI config there.
+async function reporterNames(env) {
+  vi.resetModules();
+  for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
+  const { default: config } = await import('../../playwright.config.js');
+  return config.reporter.map(([name]) => name);
+}
 test('CI에서만 Playwright가 실패 테스트를 GitHub 주석으로 남기는 리포터를 쓴다', async () => {
-  vi.stubEnv('CI', 'true');
-  const { default: ciConfig } = await import('../../playwright.config.js');
-  expect(ciConfig.reporter.map(([name]) => name)).toContain('github');
-  vi.resetModules(); vi.stubEnv('CI', '');
-  const { default: localConfig } = await import('../../playwright.config.js');
-  expect(localConfig.reporter.map(([name]) => name)).not.toContain('github');
-  expect(localConfig.reporter.map(([name]) => name)).toEqual(expect.arrayContaining(['list', 'json', 'html']));
+  expect(await reporterNames({ CI: 'true', GITHUB_ACTIONS: '' })).toContain('github');
+  expect(await reporterNames({ CI: '', GITHUB_ACTIONS: 'true' })).toContain('github');
+  const local = await reporterNames({ CI: '', GITHUB_ACTIONS: '' });
+  expect(local).not.toContain('github');
+  expect(local).toEqual(expect.arrayContaining(['list', 'json', 'html']));
 });
