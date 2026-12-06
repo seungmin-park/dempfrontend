@@ -36,9 +36,14 @@ async function expectContained(page) {
   expect.soft(outside, '입력과 버튼은 화면 안에 보여야 한다').toEqual([]);
 }
 
+// Both boxes are read in the same frame: pages can still be scrolling (html scroll-behavior: smooth),
+// and two separate boundingBox() calls would compare positions from different moments.
 async function expectGap(first, second, minimum, axis = 'x') {
-  const a = await first.boundingBox(), b = await second.boundingBox();
-  expect(a).not.toBeNull(); expect(b).not.toBeNull();
+  await expect(first).toBeVisible(); await expect(second).toBeVisible();
+  const [a, b] = await first.page().evaluate(([firstElement, secondElement]) => [firstElement, secondElement].map(element => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return { x, y, width, height };
+  }), [await first.elementHandle(), await second.elementHandle()]);
   const gap = axis === 'y' ? b.y - a.y - a.height : b.x - a.x - a.width;
   expect.soft(gap, `요소 사이 ${axis} 간격`).toBeGreaterThanOrEqual(minimum - 1);
 }
