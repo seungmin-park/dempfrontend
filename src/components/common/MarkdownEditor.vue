@@ -71,7 +71,7 @@ function onKeydown(event: KeyboardEvent) {
 .editor-tools button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--muted); }
 .editor-modes { padding: 2px; border-radius: var(--radius-pill); background: var(--field); }
 .editor-modes button { min-height: 36px; padding: 5px 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font-size: var(--text-footnote); font-weight: 600; }
-.editor-modes button[aria-pressed=true] { background: var(--segment); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .12); }
+.editor-modes button[aria-pressed=true] { background: var(--segment); color: var(--ink); box-shadow: var(--shadow-segment); }
 .editor-canvas { display: grid; grid-template-columns: minmax(0, 1fr); }
 .markdown-editor--split .editor-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .editor-canvas textarea { width: 100%; min-height: 340px; padding: 20px; resize: vertical; border: 0; border-radius: 0; background: transparent; font: var(--text-callout)/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; outline-offset: -3px; }

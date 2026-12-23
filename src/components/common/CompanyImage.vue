@@ -10,5 +10,5 @@ watch(() => props.src, () => { failed.value = false; });
 </script>
 
 <style scoped>
-.company-image { display: block; width: 100%; height: 100%; box-sizing: border-box; object-fit: contain; object-position: center; background: white; }
+.company-image { display: block; width: 100%; height: 100%; box-sizing: border-box; object-fit: contain; object-position: center; background: var(--logo-tile); }
 </style>

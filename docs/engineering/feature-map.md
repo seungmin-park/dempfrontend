@@ -75,5 +75,7 @@
 
 `components/layout/Header.vue`의 `주요 메뉴` 하나가 데스크톱에서는 상단 바, 760px 이하에서는 하단 탭 바로 표시된다. 화면 아래에 고정하는 요소는 `--dock-space`만큼 띄워 탭 바에 가려지지 않게 한다. 색·글자 크기·모서리는 `assets/styles/tokens.css`가 라이트/다크 값을 소유하고 컴포넌트는 토큰 이름만 쓴다. 반투명 효과는 상단 바와 탭 바에만 쓴다.
 
+테마는 기본으로 시스템 설정을 따른다. 상단 바의 `ThemeSelect`에서 시스템 설정·라이트·다크를 고르면 `useThemePreference`가 이 기기의 `demp:theme`에 저장하고 `data-theme`을 바꾼다. 색 값은 `light-dark()` 한 줄에 두 모드를 함께 두므로 선택은 `color-scheme`만 바꾼다. `index.html`의 짧은 스크립트는 첫 화면이 다른 테마로 깜빡이지 않게 저장 값을 먼저 적용한다. 검증: `ThemeSelect.spec.js`, `theme-preference.spec.js`. `tokens.css` 밖에 색을 직접 적으면 `ThemeContrast.spec.js`가 파일과 값을 알려 주며 실패한다. 새 색이 필요하면 토큰을 추가한다.
+
 검증: `ThemeContrast.spec.js`(두 모드의 글자 대비 4.5:1·포커스 3:1), `app-shell.spec.js`(첫 화면·탭 바·지원 버튼·현재 위치·로그인 복귀·다크 모드), `DiscoveryLanding.spec.js`, `discovery-landing.spec.js`, 기존 responsive suite. [작업 기록](../plans/apple-style-interface.md).
 

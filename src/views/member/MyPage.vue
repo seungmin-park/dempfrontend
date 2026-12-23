@@ -46,7 +46,7 @@ const { profile, loading, loadError, nickname, nicknameError, nicknameMessage, c
 .account-page { max-width: 980px; }
 .account-section-nav { display: flex; width: fit-content; max-width: 100%; gap: 2px; margin-bottom: 24px; padding: 2px; border-radius: var(--radius-pill); background: var(--field); }
 .account-section-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 20px; border-radius: var(--radius-pill); color: var(--muted); font-size: var(--text-subhead); font-weight: 500; }
-.account-section-nav a[aria-current="page"] { background: var(--segment); color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px rgb(0 0 0 / .12); }
+.account-section-nav a[aria-current="page"] { background: var(--segment); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-segment); }
 .account-settings { max-width: 640px; }
 .password-settings { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
 .account-panel { min-width: 0; padding: 28px; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }

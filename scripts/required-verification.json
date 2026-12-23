@@ -1,5 +1,6 @@
 {
   "unitFiles": [
+    "tests/unit/ThemeSelect.spec.js",
     "tests/unit/ThemeContrast.spec.js",
     "tests/unit/AccountForm.spec.js",
     "tests/unit/AdminAccess.spec.js",
@@ -201,6 +202,8 @@
     }
   ],
   "e2eTests": [
+    {"file": "theme-preference.spec.js", "title": "시스템이 light일 때 고른 dark 테마는 새로고침과 화면 이동 뒤에도 유지되고 시스템 설정으로 되돌릴 수 있다"},
+    {"file": "theme-preference.spec.js", "title": "저장한 테마는 앱 코드를 받기 전 첫 화면부터 적용된다"},
     {"file": "app-shell.spec.js", "title": "390px: 스크롤하지 않아도 검색창과 첫 공고의 제목이 보인다"},
     {"file": "app-shell.spec.js", "title": "1440px: 스크롤하지 않아도 검색창과 첫 공고의 제목이 보인다"},
     {"file": "app-shell.spec.js", "title": "320px: 주요 메뉴는 화면 아래에 남고 상단 바는 한 줄이다"},
