@@ -50,7 +50,7 @@ test('비로그인 저장은 가입과 로그인을 거쳐 검색 조건으로 �
   await expect(page).toHaveURL(url=>url.pathname==='/'&&url.searchParams.get('q')==='백엔드'&&!url.searchParams.has('saveAnnouncement'));
   await expect(page.getByRole('button',{name:'관심 공고 해제',exact:true})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('link',{name:'마이페이지',exact:true}).click();
-  await page.getByRole('link',{name:'관심 공고',exact:true}).click();
+  await page.getByRole('navigation',{name:'마이페이지 메뉴'}).getByRole('link',{name:'관심 공고',exact:true}).click();
   await expect(page).toHaveURL(url=>url.pathname==='/mypage'&&url.searchParams.get('tab')==='saved');
   await expect(page.getByRole('heading',{name:'관심 공고',exact:true})).toBeVisible();
   await page.reload();await expect(page.getByRole('link',{name:'관심 백엔드 채용'})).toBeVisible();

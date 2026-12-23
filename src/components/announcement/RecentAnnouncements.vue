@@ -16,12 +16,11 @@ const { recentAnnouncements, clearRecentAnnouncements } = useRecentAnnouncements
 </script>
 <style scoped>
 .recent-announcements { margin: 0 0 20px; }
-.recent-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 10px; }
-.recent-heading h3 { margin: 0; font-size: 14px; }
-.recent-heading span { color: var(--meta); font-size: 12px; }
-.recent-heading button { margin-left: auto; min-height: 44px; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.recent-announcements ul { display: flex; gap: 8px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; }
+.recent-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.recent-heading h3 { font-size: var(--text-subhead); }
+.recent-heading span { color: var(--meta); font-size: var(--text-footnote); }
+.recent-heading button { min-height: 44px; margin-left: auto; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: var(--text-subhead); }
+.recent-announcements ul { display: flex; gap: 8px; margin: 0; padding: 3px; list-style: none; overflow-x: auto; }
 .recent-announcements li { flex: 0 0 auto; max-width: 260px; }
-.recent-announcements a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 13px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.recent-announcements a:hover { border-color: var(--muted); }
+.recent-announcements a { display: block; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font-size: var(--text-subhead); line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

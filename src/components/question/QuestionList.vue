@@ -106,20 +106,19 @@ export default defineComponent({
 });
 </script>
 <style scoped>
-.question-results { background: transparent; border: 0; border-radius: 0; overflow: visible; }
-.question-articles { display: grid; gap: 12px; }
-.question-list { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; }
-.question-list-heading { min-width: 0; margin: 0; flex: 1; }
-.question-list-title { font-size: 17px; line-height: 1.6; }
-.question-list-count { padding-left: 20px; border-left: 1px solid var(--line); gap: 18px; }
-.meta-count { font-size: 12px; gap: 6px; color: var(--muted); }
-.meta-count strong { font-size: 14px; color: var(--ink); font-weight: 600; }
-.question-pages { border-top: 1px solid var(--line); margin-top: 24px; padding: 20px 0; }
-.question-pages .button { min-height: 44px; }
+/* One grouped list instead of separate boxes, so titles can be scanned in a column. */
+.question-articles { overflow: hidden; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.question-list { min-width: 0; padding: 0 24px; }
+.question-list + .question-list { border-top: 1px solid var(--line); }
+.question-list-heading { flex: 1; min-width: 0; margin: 0; font-size: inherit; letter-spacing: 0; }
+.question-list-title { width: 100%; min-height: 60px; padding: 16px 0; font-size: var(--text-body); line-height: 1.5; }
+.question-list-title:focus-visible { outline-offset: -3px; border-radius: var(--radius-small); }
+.meta-count strong { color: var(--ink); font-weight: 600; }
+.question-pages { margin-top: 12px; }
+@media (hover: hover) { .question-list-title:hover { color: var(--primary); } }
 @media (max-width: 640px) {
-  .question-list { flex-direction: column; align-items: stretch; padding: 18px; gap: 14px; }
-  .question-list-title { font-size: 16px; }
-  .question-list-count { padding: 0; border: 0; }
-  .question-pages { gap: 18px; }
+  .question-list { flex-direction: column; align-items: stretch; gap: 0; padding: 0 18px 14px; }
+  .question-list-title { min-height: 0; padding: 14px 0 6px; }
+  .question-pages { padding: 16px 0; }
 }
 </style>

@@ -18,7 +18,7 @@
         <ErrorMessage class="errorMessage" name="username" as="div">
           아이디를 입력해 주세요.
         </ErrorMessage>
-        <p v-if="checkedUsername" style="color: #0A7DC6">
+        <p v-if="checkedUsername" class="field-success" role="status">
           사용 가능한 아이디 입니다.
         </p>
           <button type="button" @click="validUsername" class="button button-secondary">아이디 중복 검사</button>
@@ -123,6 +123,11 @@ export default defineComponent({
       const generation = ++this.usernameCheckGeneration;
       this.error = '';
       this.checkedUsername = false;
+      if (!this.username.trim()) {
+        this.error = '아이디를 입력한 뒤 중복 검사를 진행해 주세요.';
+        (this.$el as HTMLElement).querySelector<HTMLInputElement>('#username')?.focus();
+        return;
+      }
       checkUsername(this.username).then(res => {
         if (generation !== this.usernameCheckGeneration) return;
         this.checkedUsername = res.data;

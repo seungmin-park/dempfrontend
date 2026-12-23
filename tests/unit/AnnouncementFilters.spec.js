@@ -181,3 +181,14 @@ it('첫 방문은 마감 임박순이고 최신순을 명시하면 URL·API·필
   expect(axios.get.mock.lastCall[1].params.orderBy).toBe('LATEST');
   wrapper.unmount();
 });
+
+it('초기화할 조건이 없으면 초기화 버튼을 숨기고 조건이나 검색어가 생기면 표시한다', async () => {
+  const { wrapper } = await setup('/');
+  const resetButton = () => wrapper.find('[aria-label="전체 조건 초기화"]');
+  expect(resetButton().exists()).toBe(false);
+  await wrapper.get('[aria-label="공고 검색어"]').setValue('백엔드');
+  expect(resetButton().exists()).toBe(true);
+  await resetButton().trigger('click'); await flushPromises();
+  expect(wrapper.get('[aria-label="공고 검색어"]').element.value).toBe('');
+  expect(resetButton().exists()).toBe(false);
+});

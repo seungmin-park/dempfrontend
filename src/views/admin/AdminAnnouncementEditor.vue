@@ -176,11 +176,10 @@ export default defineComponent({
 <style scoped>
 .announcement-form-section { min-width: 0; border: 0; padding: 0; margin: 0; }
 .announcement-form-section + .announcement-form-section { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
-.announcement-form-section > legend { width: 100%; float: left; font-size: 18px; font-weight: 650; color: var(--ink); padding: 0; margin-bottom: 8px; }
-.section-help { clear: both; margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.announcement-form-section > legend { width: 100%; float: left; font-size: var(--text-title-3); font-weight: 600; color: var(--ink); padding: 0; margin-bottom: 8px; }
+.section-help { clear: both; margin: 0 0 22px; color: var(--muted); font-size: var(--text-footnote); line-height: 1.7; }
 .announcement-form-section .field { margin-bottom: 20px; min-width: 0; }
 .announcement-form-section > .field:last-child { margin-bottom: 0; }
 .announcement-admin-form .form-actions { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 28px; }
-.announcement-admin-form select { width: 100%; height: 44px; min-height: 44px; padding: 10px 36px 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font: inherit; font-size: 14px; appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
-@media (max-width: 480px) { .announcement-form-section + .announcement-form-section { margin-top: 22px; padding-top: 22px; } .announcement-form-section > legend { font-size: 17px; } }
+@media (max-width: 480px) { .announcement-form-section + .announcement-form-section { margin-top: 22px; padding-top: 22px; } .announcement-form-section > legend { font-size: var(--text-title-3); } }
 </style>

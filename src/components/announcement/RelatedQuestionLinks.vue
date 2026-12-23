@@ -26,9 +26,8 @@ watch(() => props.languages, load, { immediate: true });
 onUnmounted(() => { generation++; });
 </script>
 <style scoped>
-.related-questions { padding: 24px 0; border-top: 1px solid var(--line); }
-.related-questions h2 { font-size: 15px; margin: 0 0 12px; }
+.related-questions { padding: 24px 0; }
+.related-questions h2 { font-size: var(--text-callout); margin: 0 0 12px; }
 .related-questions ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.related-questions a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--primary); font-size: 13px; font-weight: 600; text-decoration: none; }
-.related-questions a:hover { border-color: var(--muted); }
+.related-questions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); font-size: var(--text-footnote); font-weight: 600; text-decoration: none; }
 </style>

@@ -9,17 +9,13 @@ function page() {
   }, mocks: { $store: { state: { Login: { token: '', username: '' } } } } } });
 }
 
-test('첫 화면은 목업의 커리어 안내와 실제 공고 검색·목록을 함께 표시한다', () => {
+test('첫 화면은 제목 다음에 실제 검색과 목록을 두고 이용 안내는 그 뒤에 표시한다', () => {
   const wrapper = page();
-  expect(wrapper.get('h1').text()).toContain('다음 커리어의 시작,');
-  expect(wrapper.get('h1').text()).toContain('내 조건에 맞게.');
+  expect(wrapper.get('h1').text()).toBe('다음 커리어의 시작, 내 조건에 맞게.');
   expect(wrapper.findAll('[data-test="live-filters"]')).toHaveLength(1);
   expect(wrapper.findAll('[data-test="live-list"]')).toHaveLength(1);
-  const action = wrapper.get('a.discovery-primary-action');
-  expect(action.text()).toContain('내 조건으로 찾아보기');
-  const target = wrapper.get(action.attributes('href'));
-  expect(target.find('[data-test="live-filters"]').exists()).toBe(true);
-  expect(target.find('[data-test="live-list"]').exists()).toBe(true);
+  const order = wrapper.findAll('h1, [data-test="live-filters"], [data-test="live-list"], details').map(item => item.attributes('data-test') ?? item.element.tagName);
+  expect(order.slice(0, 4)).toEqual(['H1', 'live-filters', 'live-list', 'DETAILS']);
 });
 
 test('이용 안내는 현재 인증·원본 지원 정책을 설명하고 실제 질문 경로를 제공한다', () => {

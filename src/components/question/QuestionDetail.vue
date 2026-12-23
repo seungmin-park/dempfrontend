@@ -65,7 +65,6 @@ export default defineComponent({
 });
 </script>
 <style scoped>
-.question-heading-actions { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.question-heading-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .question-heading-actions .section-label { margin-bottom: 0; }
-.question-heading-actions .button { padding: 7px 10px; min-height: 34px; font-size: 12px; }
 </style>

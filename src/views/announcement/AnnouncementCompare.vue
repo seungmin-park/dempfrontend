@@ -41,19 +41,17 @@ const idsWithout = (id: number) => props.ids.filter(selected => selected !== id)
 const columnLabel = (column: DeepReadonly<ComparisonColumn>) => column.status === 'loaded' ? column.announcement.title || '제목 없음' : `공고 ${column.id}`;
 </script>
 <style scoped>
-.compare-page { max-width: 1180px; margin-inline: auto; }
-.compare-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.compare-heading p { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
-.compare-empty { padding: 32px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); line-height: 1.8; }
-.compare-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.compare-scroll:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
-.compare-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
+.compare-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.compare-heading p { font-size: var(--text-callout); }
+.compare-empty { padding: 28px 24px; border-radius: var(--radius-card); background: var(--surface); }
+.compare-scroll { overflow-x: auto; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.compare-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--text-subhead); }
 .compare-table th, .compare-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.compare-table thead th { min-width: 180px; background: var(--canvas); }
+.compare-table thead th { min-width: 180px; }
 .compare-table thead th > * { display: block; }
-.compare-table thead a { font-weight: 650; color: var(--primary); }
-.compare-table small { color: var(--meta); margin-top: 4px; }
-.compare-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 104px; background: var(--surface); color: var(--meta); font-size: 13px; font-weight: 600; }
-.compare-table tr:last-child > * { border-bottom: 0; }
-.compare-action { min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.compare-table thead a { font-size: var(--text-callout); font-weight: 600; }
+.compare-table small { margin-top: 4px; color: var(--meta); font-size: var(--text-footnote); font-weight: 400; }
+.compare-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 104px; background: var(--surface); color: var(--meta); font-size: var(--text-footnote); font-weight: 600; }
+.compare-table tbody tr:last-child > * { border-bottom: 0; }
+.compare-action { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: var(--text-footnote); }
 </style>

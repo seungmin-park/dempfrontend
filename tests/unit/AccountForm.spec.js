@@ -33,3 +33,17 @@ it('72바이트 경계의 비밀번호는 잘라내지 않고 그대로 가입 �
   await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/login'));
   expect(axios.post.mock.calls[0][1].get('password')).toBe(password);
 });
+
+it.each(['', '   '])('아이디가 비어 있으면(%j) 중복 검사 대신 입력을 안내하고 아이디 칸으로 이동한다', async username => {
+  axios.get.mockResolvedValue({ data: false });
+  const wrapper = mount(AccountForm, { attachTo: document.body, global: { stubs: { RouterLink: true }, mocks: {
+    $route: { query: {} }, $store: { state: { Login: { token: '' } } }, $router: { push: vi.fn() },
+  } } });
+  await wrapper.get('#username').setValue(username);
+  await wrapper.get('button[type="button"]').trigger('click');
+  await flushPromises();
+  expect(wrapper.get('.form-error').text()).toBe('아이디를 입력한 뒤 중복 검사를 진행해 주세요.');
+  expect(axios.get).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(wrapper.get('#username').element);
+  wrapper.unmount();
+});

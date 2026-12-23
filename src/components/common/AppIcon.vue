@@ -33,6 +33,7 @@ const paths = {
   heading: ['M4 4v16', 'M16 4v16', 'M4 12h12', 'M20 15v5'],
   split: ['M3 4h18v16H3V4Z', 'M12 4v16'],
   edit: ['M4 20h5L21 8l-5-5L4 15v5Z', 'm13 6 5 5'],
+  heart: ['M12 20.5C5 15.5 2.5 12 2.5 8.5A4.8 4.8 0 0 1 12 6.8a4.8 4.8 0 0 1 9.5 1.7c0 3.5-2.5 7-9.5 12Z'],
   shield: ['M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6l-9-4Z', 'm8 12 3 3 5-6'],
 } as const;
 withDefaults(defineProps<{ name: keyof typeof paths; size?: number }>(), { size: 20 });

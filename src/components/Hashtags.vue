@@ -59,15 +59,14 @@ export default defineComponent({
 
 <style scoped>
 .hashtag-field { min-width: 0; }
-.comp_hashtag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: white; }
-.comp_hashtag:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px #818cf833; }
-.tag-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 30px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); padding: 3px 6px 3px 9px; }
-.tag { padding: 0; overflow-wrap: anywhere; background: transparent; }
-.tag-chip button { display: grid; place-items: center; flex-shrink: 0; border: 0; border-radius: 4px; background: transparent; color: inherit; width: 24px; height: 24px; padding: 0; font-size: 18px; }
-.tag-chip button:hover:not(:disabled) { background: #c7d2fe; }
+.comp_hashtag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border-radius: var(--radius-control); background: var(--field); }
+.comp_hashtag:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tag-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; min-height: 32px; padding: 2px 4px 2px 12px; border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); }
+.tag { min-height: 0; padding: 0; background: transparent; overflow-wrap: anywhere; }
+.tag-chip button { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 18px; }
 .inp { flex: 1 1 160px; min-width: 0; }
-.inp input { border: 0; padding: 3px 0; min-height: 30px; line-height: 24px; border-radius: 0; background: transparent; font-size: 14px; }
+.inp input { min-height: 32px; padding: 3px 0; border: 0; border-radius: 0; background: transparent; line-height: 24px; }
 .inp input:focus-visible { outline: 0; }
-.noti { margin-top: 8px; color: var(--danger); font-size: 13px; line-height: 1.5; }
-.is-disabled { background: var(--canvas); }
+.noti { margin-top: 8px; color: var(--danger); font-size: var(--text-footnote); line-height: 1.5; }
+.is-disabled { opacity: .6; }
 </style>
