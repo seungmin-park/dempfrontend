@@ -5,7 +5,7 @@
       <label :class="{ active: filters.announcementType === 'EMP' }"><input id="emp" type="radio" name="announcement-mode" value="EMP" v-model="filters.announcementType" @change="changeMode" /><AppIcon name="briefcase" :size="17" />채용</label>
       <label :class="{ active: filters.announcementType === 'EDU' }"><input id="edu" type="radio" name="announcement-mode" value="EDU" v-model="filters.announcementType" @change="changeMode" /><AppIcon name="book" :size="17" />부트캠프</label>
     </div>
-    <form class="discovery-search" @submit.prevent="submitSearch"><AppIcon name="search" :size="20" /><input aria-label="공고 검색어" v-model="searchTitle" :placeholder="filters.announcementType === 'EDU' ? '과정명, 교육기관으로 검색' : '공고명, 회사명으로 검색'" /><button class="button button-primary" type="submit">검색</button><button type="button" class="button button-secondary mobile-filter-toggle" aria-label="필터 열기" :aria-expanded="mobileOpen" aria-controls="filter-options" @click="toggleMobileFilters"><AppIcon name="filter" :size="18" />필터</button></form>
+    <form class="discovery-search" @submit.prevent="submitSearch"><AppIcon name="search" :size="20" /><input aria-label="공고 검색어" v-model="searchTitle" :placeholder="filters.announcementType === 'EDU' ? '과정명, 교육기관으로 검색' : '공고명, 회사명으로 검색'" /><button class="button button-primary" type="submit">검색</button><button type="button" class="button button-secondary mobile-filter-toggle" aria-label="필터 열기" :aria-expanded="mobileOpen" aria-controls="filter-options" @click="toggleMobileFilters"><AppIcon name="filter" :size="20" /></button></form>
     <div ref="filterControls" id="filter-options" class="filter-options" :class="{ 'is-open': mobileOpen }">
       <div class="filter-group" :class="{ 'is-open': openFilter === 'positions' }">
         <button id="positions-filter-button" type="button" class="filter-trigger" :class="{ 'is-active': filters.positions.length }" aria-label="직무·분야" aria-describedby="positions-filter-value" aria-controls="positions-filter-panel" :aria-expanded="openFilter === 'positions'" @click="toggleFilter('positions')"><span>직무·분야</span><span id="positions-filter-value" class="filter-value">{{ filters.positions.length ? `${filters.positions.length}개 선택` : '전체' }}</span><AppIcon name="chevron" :size="15" /></button>
@@ -60,7 +60,7 @@
         <p v-if="filters.startAfter && filters.startBefore && filters.startAfter > filters.startBefore" class="field-error">개강일 범위가 거꾸로 선택되어 결과가 없습니다. 날짜를 조정해 주세요.</p>
       </details>
     </div>
-    <div class="active-filters"><span v-for="chip in chips" :key="chip.key" class="filter-chip">{{ chip.label }}<button type="button" :aria-label="`${chip.label} 조건 해제`" @click="removeChip(chip.key)"><AppIcon name="close" :size="14" /></button></span><button type="button" class="reset-filters" aria-label="전체 조건 초기화" @click="reset"><AppIcon name="refresh" :size="14" />초기화</button></div>
+    <div v-if="hasConditions" class="active-filters"><span v-for="chip in chips" :key="chip.key" class="filter-chip">{{ chip.label }}<button type="button" :aria-label="`${chip.label} 조건 해제`" @click="removeChip(chip.key)"><AppIcon name="close" :size="14" /></button></span><button type="button" class="reset-filters" aria-label="전체 조건 초기화" @click="reset"><AppIcon name="refresh" :size="14" />초기화</button></div>
   </section>
 </template>
 <script lang="ts">
@@ -101,6 +101,7 @@ export default defineComponent({
       if (this.filters.title) chips.push({ key: 'title', label: this.filters.title });
       return chips;
     },
+    hasConditions() { return this.chips.length > 0 || Boolean(this.searchTitle) || this.filters.recruitmentStatus !== 'ACTIVE'; },
   },
   methods: {
     formatLanguages, formatPosition,
@@ -159,17 +160,18 @@ export default defineComponent({
   width: 100%;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
   background: var(--surface);
-  color: var(--muted);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
   text-align: left;
-  font-size: 14px;
+  font-size: var(--text-subhead);
   line-height: 1.4;
 }
 .filter-trigger > span:first-child { white-space: nowrap; }
-.filter-value { margin-left: auto; color: var(--meta); font-size: 12px; white-space: nowrap; }
-.filter-trigger.is-active, .filter-trigger[aria-expanded="true"] { border-color: var(--muted); color: var(--primary); }
+.filter-value { margin-left: auto; color: var(--meta); font-size: var(--text-footnote); white-space: nowrap; }
+.filter-trigger.is-active, .filter-trigger[aria-expanded="true"] { border-color: var(--focus); }
 .filter-trigger.is-active .filter-value { color: var(--primary); }
 .filter-trigger[aria-expanded="true"] > svg { transform: rotate(180deg); }
 .filter-popover {
@@ -183,47 +185,45 @@ export default defineComponent({
   max-height: none;
   overflow: visible;
   padding: 16px;
-  background: var(--surface);
+  background: var(--elevated);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 8px 28px #0f172a15;
+  border-radius: 18px;
+  box-shadow: var(--shadow-float);
 }
 .position-options { width: 360px; }
 #status-filter-panel { left: auto; right: 0; width: 240px; }
 #career-filter-panel { left: auto; right: 0; width: 320px; }
-.filter-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: 14px; }
-.filter-panel-heading button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--meta); }
+.filter-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-size: var(--text-subhead); }
+.filter-panel-heading button { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--meta); }
 .filter-panel-heading button:hover { background: var(--primary-soft); }
-.filter-popover > input { height: 40px; padding: 8px 12px; font-size: 13px; }
 .filter-choice-list { display: grid; gap: 4px; max-height: 240px; overflow: auto; overscroll-behavior: contain; margin-top: 12px; padding: 4px; }
 .position-options .filter-choice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.filter-choice-list label { display: flex; align-items: center; min-height: 40px; padding: 8px; gap: 10px; border-radius: 6px; cursor: pointer; font-size: 13px; white-space: normal; line-height: 1.4; }
+.filter-choice-list label { display: flex; align-items: center; min-height: 44px; padding: 8px; gap: 10px; border-radius: var(--radius-small); cursor: pointer; font-size: var(--text-subhead); white-space: normal; line-height: 1.4; }
 .filter-choice-list label:hover { background: var(--primary-soft); }
 .filter-choice-list input { flex-shrink: 0; margin: 0; }
-.filter-choice-list .is-selected { background: var(--primary-soft); color: var(--primary-dark); }
+.filter-choice-list .is-selected { background: var(--primary-soft); color: var(--primary); }
 .technology-filter-groups { max-height: 280px; overflow: auto; overscroll-behavior: contain; margin-top: 12px; }
 .technology-filter-groups .filter-choice-list { max-height: none; overflow: visible; margin-top: 0; }
-.technology-filter-groups legend { padding: 12px 8px 4px; color: var(--meta); font-size: 12px; font-weight: 600; }
+.technology-filter-groups legend { padding: 12px 8px 4px; color: var(--meta); font-size: var(--text-footnote); font-weight: 600; }
 #status-filter-panel .filter-choice-list { margin-top: 0; }
-.filter-hint, .filter-empty { margin-top: 12px; color: var(--meta); font-size: 12px; line-height: 1.6; }
+.filter-hint, .filter-empty { margin-top: 12px; color: var(--meta); font-size: var(--text-footnote); line-height: 1.6; }
 .filter-empty { color: var(--muted); }
 #career-filter-panel > .filter-hint { margin-top: 0; }
 .career-form { margin-top: 16px; }
-.career-form > label { display: block; padding: 0; margin-bottom: 8px; font-size: 13px; }
+.career-form > label { display: block; padding: 0; margin-bottom: 8px; font-size: var(--text-subhead); }
 .career-form > label:hover { background: transparent; }
 .career-input-row { display: flex; align-items: center; gap: 8px; }
-.career-input-row input { flex: 1; width: 0; height: 42px; padding: 8px 12px; }
-.career-input-row > span { color: var(--muted); font-size: 13px; }
-.career-input-row .button { padding: 10px 16px; }
+.career-input-row input { flex: 1; width: 0; }
+.career-input-row > span { color: var(--muted); font-size: var(--text-subhead); }
 .career-form .field-error { margin-top: 8px; }
 .career-quick-values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.career-quick-values button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--muted); font-size: 13px; }
-.career-quick-values .is-selected { border-color: var(--muted); background: var(--primary-soft); color: var(--primary-dark); }
-.career-clear { display: block; margin-top: 12px; min-height: 40px; width: 100%; border: 0; border-radius: 7px; background: transparent; color: var(--meta); font-size: 13px; text-align: left; padding: 8px 0; }
+.career-quick-values button { flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-pill); background: var(--neutral-soft); color: var(--ink); font-size: var(--text-subhead); }
+.career-quick-values .is-selected { background: var(--primary-soft); color: var(--primary); }
+.career-clear { display: block; margin-top: 12px; min-height: 44px; width: 100%; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--primary); font-size: var(--text-subhead); text-align: left; padding: 8px 0; }
 @media (max-width: 640px) {
   .filter-options { gap: 10px; }
   .filter-group, .filter-options > select { flex-basis: 100%; min-width: 0; }
-  .filter-popover, .position-options, #status-filter-panel, #career-filter-panel { position: static; width: 100%; margin-top: 8px; padding: 12px; box-shadow: none; }
+  .filter-popover, .position-options, #status-filter-panel, #career-filter-panel { position: static; width: 100%; margin-top: 8px; padding: 14px; box-shadow: none; background: var(--surface); }
   .position-options .filter-choice-list { grid-template-columns: 1fr; }
 }
 </style>

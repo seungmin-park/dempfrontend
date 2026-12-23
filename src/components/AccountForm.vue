@@ -18,7 +18,7 @@
         <ErrorMessage class="errorMessage" name="username" as="div">
           아이디를 입력해 주세요.
         </ErrorMessage>
-        <p v-if="checkedUsername" style="color: #0A7DC6">
+        <p v-if="checkedUsername" class="field-success" role="status">
           사용 가능한 아이디 입니다.
         </p>
           <button type="button" @click="validUsername" class="button button-secondary">아이디 중복 검사</button>

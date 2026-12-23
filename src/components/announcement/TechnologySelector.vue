@@ -53,28 +53,24 @@ function clearSearch() { if (!props.disabled) { search.value = ''; searchInput.v
 
 <style scoped>
 .technology-selector { border: 0; padding: 0; margin: 28px 0 0; min-width: 0; }
-.technology-selector > legend { padding: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
-.technology-selection-count { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 6px; color: var(--primary); background: var(--primary-soft); font-size: 12px; font-weight: 600; vertical-align: middle; }
-.technology-help { margin: 10px 0 16px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.technology-selector > legend { padding: 0; font-size: var(--text-callout); font-weight: 600; color: var(--ink); }
+.technology-selection-count { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: var(--radius-pill); color: var(--primary); background: var(--primary-soft); font-size: var(--text-footnote); font-weight: 600; vertical-align: middle; }
+.technology-help { margin: 10px 0 16px; font-size: var(--text-footnote); line-height: 1.6; color: var(--muted); }
 .technology-search { position: relative; max-width: 420px; }
 .technology-search input { width: 100%; min-height: 44px; padding-right: 72px; }
 .technology-search input::-webkit-search-cancel-button { appearance: none; }
-.technology-search button { position: absolute; right: 4px; top: 0; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; }
+.technology-search button { position: absolute; right: 4px; top: 0; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--text-footnote); }
 .technology-summary { display: flex; align-items: flex-start; gap: 12px; margin: 18px 0 24px; padding: 14px 0; border-block: 1px solid var(--line); }
-.technology-summary-label { flex-shrink: 0; padding-top: 13px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.technology-summary-label { flex-shrink: 0; padding-top: 13px; font-size: var(--text-footnote); font-weight: 600; color: var(--muted); }
 .selected-technologies { display: flex; flex-wrap: wrap; gap: 6px; }
-.selected-technologies button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid #c7d2fe; border-radius: 8px; background: var(--primary-soft); color: var(--primary-dark); font: inherit; font-size: 13px; font-weight: 600; }
+.selected-technologies button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); font: inherit; font-size: var(--text-footnote); font-weight: 600; }
 .selected-technologies button span { color: var(--primary); font-size: 18px; font-weight: 400; }
-.technology-summary-empty { margin: 0; padding: 11px 0; font-size: 13px; line-height: 1.7; color: var(--meta); }
+.technology-summary-empty { margin: 0; padding: 11px 0; font-size: var(--text-footnote); line-height: 1.7; color: var(--meta); }
 .technology-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
-.technology-group { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.technology-group > legend { float: left; width: 100%; padding: 0 0 14px; font-size: 14px; font-weight: 650; color: var(--ink); }
+.technology-group { min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 16px; }
+.technology-group > legend { float: left; width: 100%; padding: 0 0 14px; font-size: var(--text-subhead); font-weight: 600; color: var(--ink); }
 .technology-options { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
-.technology-choice { min-height: 44px; padding: 9px 12px; gap: 7px; font-size: 13px; border-radius: 7px; }
-.technology-choice input { width: 15px; height: 15px; accent-color: var(--primary); }
-.technology-choice.is-selected { border-color: var(--muted); color: var(--primary-dark); }
-.technology-empty { margin: 0; padding: 24px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; color: var(--muted); text-align: center; }
-.technology-selector button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.technology-empty { margin: 0; padding: 24px; border: 1px dashed var(--line); border-radius: 12px; font-size: var(--text-subhead); color: var(--muted); text-align: center; }
 .technology-selector button:disabled { opacity: .6; cursor: default; }
 @media (max-width: 768px) { .technology-groups { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 @media (max-width: 480px) { .technology-group { padding: 16px; } .technology-summary { flex-direction: column; gap: 8px; } .technology-summary-label { padding: 0; } .technology-summary-empty { padding: 0; } }

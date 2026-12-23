@@ -12,6 +12,6 @@ defineProps<{ recommend: number; dislike: number; myReaction?: ReactionType; sav
 defineEmits<{ select: [reaction: ReactionChoice] }>();
 </script>
 <style scoped>
-.content-reactions button[aria-pressed="true"] { color: var(--primary, #5145e9); border-color: currentColor; background: #eeedff; }
+.content-reactions button[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); }
 .content-reactions button:disabled { cursor: wait; }
 </style>

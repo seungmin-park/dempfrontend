@@ -259,43 +259,33 @@ export default defineComponent({
 });
 </script>
 <style scoped>
-.results-heading { gap: 12px; flex-wrap: wrap; }
-.announcement-order { display: flex; align-items: center; gap: 8px; color: var(--meta); font-size: 12px; }
-.announcement-order select { width: 156px; height: 44px; padding: 8px 30px 8px 12px; font-size: 13px; cursor: pointer; }
-.job-card {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  cursor: pointer;
-  transition: transform .5s cubic-bezier(.22,1,.36,1);
-}
-.job-card:hover { transform: translateY(-4px); border-color: var(--muted); box-shadow: 0 6px 20px #234c6a0a; }
-.job-card:focus-visible { outline: 3px solid var(--muted); outline-offset: 3px; }
-.job-card-content { display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; padding: 16px; }
-.job-card-heading { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
-.item-image-box {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--canvas);
-}
+.results-heading { flex-wrap: wrap; gap: 8px 12px; }
+.announcement-order { display: flex; align-items: center; gap: 8px; color: var(--meta); font-size: var(--text-footnote); }
+.announcement-order select { width: 150px; background-color: transparent; color: var(--primary); font-size: var(--text-subhead); font-weight: 500; }
+.job-card { position: relative; min-width: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.job-card:active { transform: scale(.985); }
+.job-card-content { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 18px; }
+.job-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 48px; }
+/* Logos are drawn for white, so the tile stays white in both appearances. */
+.item-image-box { flex: 0 0 56px; width: 56px; height: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
 .item-image-box :deep(.job-image-fallback) { font-size: 15px; letter-spacing: -.5px; }
 .job-card-identity { min-width: 0; overflow-wrap: anywhere; }
-.job-company { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.45; color: var(--ink); }
-.job-position { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.notice-title { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: -.3px; overflow-wrap: anywhere; }
+.job-company { font-size: var(--text-callout); font-weight: 600; line-height: 1.4; }
+.job-position { display: block; margin-top: 1px; color: var(--muted); font-size: var(--text-footnote); line-height: 1.5; }
+/* The save control sits in the corner; its error message, when present, stays in the reading order. */
+.bookmark-control { display: contents; }
+.bookmark-control :deep(.bookmark-button) { position: absolute; top: 14px; right: 12px; width: 44px; padding: 0; background: transparent; }
+.bookmark-control :deep(.bookmark-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.notice-title { font-size: var(--text-body); font-weight: 700; line-height: 1.45; letter-spacing: -.015em; overflow-wrap: anywhere; }
 .announcement-audience { margin: 0; }
-.job-stack { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
-.education-card-facts { margin: 0; gap: 8px 12px; overflow-wrap: anywhere; }
-.job-card-facts { margin-top: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; line-height: 1.5; color: var(--meta); }
-.job-card-facts:empty { display: none; }
-.job-deadline.is-urgent { color: var(--danger); font-weight: 650; }
-</style>
-
-<style scoped>
-@media (prefers-reduced-motion: reduce) { .job-card { transition: none; } .job-card:hover { transform: none; } }
+.job-stack { color: var(--muted); font-size: var(--text-subhead); line-height: 1.5; overflow-wrap: anywhere; }
+.education-card-facts { overflow-wrap: anywhere; }
+.job-card-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; color: var(--meta); font-size: var(--text-footnote); line-height: 1.5; }
+/* The deadline is the one fact people act on, so it alone gets a filled shape and its own line. */
+.job-card-facts::before { content: ""; order: -1; flex-basis: 100%; }
+.job-deadline { order: -2; padding: 4px 11px; border-radius: var(--radius-pill); background: var(--neutral-soft); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.job-deadline.is-urgent { background: var(--danger-soft); color: var(--danger); }
+@media (hover: hover) { .job-card:hover { box-shadow: var(--shadow-float); } }
+@media (max-width: 640px) { .job-card-content { gap: 10px; padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { .job-card:active { transform: none; } }
 </style>

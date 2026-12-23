@@ -140,27 +140,27 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', onOutsidePoi
 
 <style scoped>
 .recruitment-datetime { position: relative; min-width: 0; }
-.recruitment-datetime > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.recruitment-datetime > label { display: block; font-size: var(--text-footnote); font-weight: 600; margin-bottom: 8px; }
 .datetime-input-row { display: flex; gap: 8px; }
 .datetime-input-row { flex-wrap: wrap; }
 .datetime-input-row input { min-width: 0; width: 100%; flex: 1 1 135px; }
-.end-of-day { margin-top: 8px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--primary-soft); color: var(--primary); padding: 4px 12px; }
-.datetime-help { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.end-of-day { margin-top: 8px; min-height: 40px; border: 0; border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); padding: 4px 12px; }
+.datetime-help { font-size: var(--text-footnote); color: var(--muted); margin: 8px 0 0; }
 .datetime-input-row input::-webkit-calendar-picker-indicator { display: none; }
-.calendar-trigger { flex-shrink: 0; min-height: 44px; padding: 0 12px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--line); border-radius: 8px; font-weight: 600; }
-.recruitment-calendar { position: absolute; top: 100%; left: 0; z-index: 12; width: min(310px, 100%); box-sizing: border-box; max-height: calc(100vh - 32px); overflow: auto; padding: 14px; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px #0f172a18; }
+.calendar-trigger { flex-shrink: 0; min-height: 44px; padding: 0 12px; background: var(--primary-soft); color: var(--primary); border: 0; border-radius: var(--radius-control); font-weight: 600; }
+.recruitment-calendar { position: absolute; top: 100%; left: 0; z-index: 12; width: min(310px, 100%); box-sizing: border-box; max-height: calc(100vh - 32px); overflow: auto; padding: 14px; margin-top: 8px; background: var(--elevated); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-float); }
 .recruitment-calendar[data-placement=above] { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 8px; }
 .calendar-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .calendar-heading button { width: 40px; height: 40px; font-size: 24px; }
-.calendar-heading strong { font-size: 15px; }
+.calendar-heading strong { font-size: var(--text-callout); }
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
-.calendar-weekdays { margin-bottom: 8px; color: var(--muted); font-size: 12px; }
-.calendar-days button { min-width: 0; min-height: 34px; padding: 6px 0; font-size: 13px; border-radius: 6px; }
+.calendar-weekdays { margin-bottom: 8px; color: var(--muted); font-size: var(--text-footnote); }
+.calendar-days button { min-width: 0; min-height: 34px; padding: 6px 0; font-size: var(--text-footnote); border-radius: 50%; }
 .recruitment-calendar button { background: transparent; border: 0; color: var(--ink); }
 .recruitment-calendar button:hover { background: var(--primary-soft); color: var(--primary); }
-.calendar-days button[aria-pressed=true] { background: var(--primary); color: white; font-weight: 650; }
+.calendar-days button[aria-pressed=true] { background: var(--primary-fill); color: var(--on-fill); font-weight: 600; }
 .calendar-days button[aria-current=date] { box-shadow: inset 0 0 0 1px var(--primary); }
-.calendar-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; font-size: 11px; color: var(--muted); }
-.calendar-footer button { min-height: 36px; padding: 6px; font-size: 12px; }
+.calendar-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; font-size: var(--text-caption); color: var(--muted); }
+.calendar-footer button { min-height: 36px; padding: 6px; font-size: var(--text-footnote); }
 @media (max-width: 480px) { .recruitment-calendar { position: relative; width: 100%; top: auto; } }
 </style>

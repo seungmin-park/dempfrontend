@@ -1,7 +1,7 @@
 <template>
   <div class="anncoucement-scroll">
     <div class="anncoucement-scroll-header">
-      <button @click="returnToResults" class="anncoucement-scroll-history" aria-label="검색 결과로 돌아가기">←</button>
+      <button @click="returnToResults" class="anncoucement-scroll-history" aria-label="검색 결과로 돌아가기"><AppIcon name="arrowLeft" /></button>
       <span>전체 공고</span>
     </div>
 
@@ -27,6 +27,7 @@
 <script lang="ts">
 import type { AnnouncementScroll } from '@/types/api';
 import AnnouncementAudience from './AnnouncementAudience.vue';
+import AppIcon from '@/components/common/AppIcon.vue';
 import CompanyImage from '@/components/common/CompanyImage.vue';
 import AsyncState from '@/components/common/AsyncState.vue';
 import { requestErrorMessage } from '@/presentation/requestError';
@@ -34,7 +35,7 @@ import { defineComponent } from "vue";
 import { getAnnouncementScroll } from '@/api/announcements';
 export default defineComponent({
   name: "announcement-scroll",
-  components: { AnnouncementAudience, CompanyImage, AsyncState },
+  components: { AppIcon, AnnouncementAudience, CompanyImage, AsyncState },
   mounted() {
     {
       this.getScroll();

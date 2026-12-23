@@ -1,0 +1,120 @@
+/*
+ * Theme tokens. Components use these names only; no screen owns its own color.
+ * The accent keeps DEMP's navy hue; neutrals and spacing follow Apple's grouped-list look.
+ * tests/unit/ThemeContrast.spec.js checks every text pair in both appearances.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces: the page is the canvas, content sits on surfaces, inputs are recessed fields. */
+  --canvas: #f2f2f7;
+  --surface: #ffffff;
+  --field: #e9e9ee;
+  --elevated: #ffffff;
+  --line: #dcdce1;
+
+  /* Text */
+  --ink: #1d1d1f;
+  --muted: #55555c;
+  --meta: #62626a;
+
+  /* Accent: primary is for text and icons, primary-fill sits behind on-fill text. */
+  --primary: #1a5c8e;
+  --primary-dark: #14496f;
+  --primary-fill: #1f659b;
+  --primary-fill-hover: #184f79;
+  --primary-soft: #e3eef7;
+  --on-fill: #ffffff;
+  --focus: #2f7fc0;
+
+  /* Status: always paired with text. */
+  --danger: #b3261e;
+  --danger-fill: #c5302a;
+  --danger-soft: #fdecea;
+  --success: #17653a;
+  --success-soft: #e0f4e7;
+  --info: #1c4f94;
+  --info-soft: #e2ecfb;
+  --learn: #63319b;
+  --learn-soft: #f0e8fa;
+  --neutral-soft: #ededf1;
+
+  /* Glass is only for the bars that float above content. */
+  --glass: rgb(249 249 251 / .86);
+  --glass-line: rgb(0 0 0 / .1);
+  --shadow-float: 0 8px 32px rgb(0 0 0 / .14);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / .04);
+  --segment: #ffffff;
+
+  /* Type: iOS text styles in rem so they follow the reader's text size. */
+  --text-caption: .75rem;
+  --text-footnote: .8125rem;
+  --text-subhead: .9375rem;
+  --text-callout: 1rem;
+  --text-body: 1.0625rem;
+  --text-title-3: 1.25rem;
+  --text-title-2: 1.375rem;
+  --text-title-1: 1.75rem;
+  --text-large-title: 2.125rem;
+
+  --radius-small: 10px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(.32, .72, 0, 1);
+
+  /* Space reserved for the bars; the tab bar exists only on narrow screens. */
+  --bar-height: 56px;
+  --dock-space: 0px;
+}
+
+@media (max-width: 760px) {
+  :root { --dock-space: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #000000;
+    --surface: #1c1c1e;
+    --field: #2c2c2f;
+    --elevated: #2c2c2e;
+    --line: #3a3a3d;
+
+    --ink: #f5f5f7;
+    --muted: #b4b4bb;
+    --meta: #a1a1a8;
+
+    --primary: #7dbbea;
+    --primary-dark: #a5d1f2;
+    --primary-fill: #2a71aa;
+    --primary-fill-hover: #245f8f;
+    --primary-soft: #1b3448;
+    --focus: #5aa5de;
+
+    --danger: #ff8a80;
+    --danger-fill: #c5352e;
+    --danger-soft: #43201e;
+    --success: #7fd7a0;
+    --success-soft: #17351f;
+    --info: #9cc3f7;
+    --info-soft: #1c2f4a;
+    --learn: #d2b3f5;
+    --learn-soft: #35254a;
+    --neutral-soft: #313134;
+
+    --glass: rgb(28 28 30 / .84);
+    --glass-line: rgb(255 255 255 / .14);
+    --shadow-float: 0 8px 32px rgb(0 0 0 / .5);
+    --shadow-card: none;
+    --segment: #636366;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --muted: var(--ink); --meta: var(--ink); --line: #8e8e93; --glass-line: #8e8e93; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--elevated); }
+}

@@ -1,10 +1,9 @@
 <template>
   <div class="page discovery-page">
     <DiscoveryIntro />
-    <section id="announcement-discovery" class="discovery-catalog" aria-labelledby="catalog-title" tabindex="-1">
-      <header class="discovery-catalog-heading"><h2 id="catalog-title">어떤 기회를 찾고 있나요?</h2><p>나에게 중요한 조건부터 골라보세요.</p></header>
-      <RecentAnnouncements :username="$store.state.Login.username" />
+    <section id="announcement-discovery" class="discovery-catalog" aria-label="공고 탐색">
       <AnnouncementHeader />
+      <RecentAnnouncements :username="$store.state.Login.username" />
       <section class="announcement-list" aria-label="공고 목록"><AnnouncementList /></section>
     </section>
     <DiscoveryGuide />

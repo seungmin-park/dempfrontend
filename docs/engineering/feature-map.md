@@ -69,6 +69,11 @@
 
 검증: BookmarkHttpFlowTest의 실제 Spring/H2 HTTP·commit 재조회·동시성·회원 격리·비공개/삭제; RecruitmentDeadlineServiceTest의 validation·저장·모집 필터; AnnouncementBookmarkRestDocsTest의 MVC·인증·문서. 프런트 SavedAnnouncementsFeature/SavedAnnouncementList/useAnnouncementBookmarks/RecruitmentDeadlineMode 단위 및 saved-announcements.spec.js 개발/배포 fixture 브라우저. 실제 cmux 경로는 별도로 기록하며 테스트 파일 존재만으로 통과를 주장하지 않는다.
 
-## 탐색 랜딩과 공통 테마
+## 공고 탐색 홈과 공통 테마
 
-`/` → 히어로의 내 조건으로 찾아보기 → `#announcement-discovery`의 기존 필터/목록 → 상세 인증 복귀. `DiscoveryIntro`/`DiscoveryGuide`는 안내 표현만, URL 조건과 서버 조회·관심 저장은 기존 컴포넌트/composable/API가 소유한다. 가상 공고나 임의 집계를 사용하지 않는다. 로컬 Pretendard와 지정한 남색·파랑·회색 팔레트는 공통 CSS가 소유한다. `DiscoveryLanding.spec.js`, `discovery-landing.spec.js`가 원래 검색 `q` 유지·CTA 대상·인증 정책 안내·실제 API 경계 카드·키보드 FAQ·축소 모션·라이선스 배포와 320/390/1440px을 검사한다. 기존 전체 responsive suite도 유지한다. 실제 cmux/Spring 확인은 [작업 기록](../superpowers/plans/2026-10-30-discovery-landing-design.md)을 따른다.
+`/` → 제목 → 기존 검색·필터 → 공고 목록 → 이용 안내(`DiscoveryGuide`) 순서다. 검색창과 첫 공고 제목은 390×844와 1440×900의 첫 화면 안에 있어야 한다. `DiscoveryIntro`/`DiscoveryGuide`는 안내 표현만, URL 조건과 서버 조회·관심 저장은 기존 컴포넌트/composable/API가 소유한다. 가상 공고나 임의 집계를 사용하지 않는다.
+
+`components/layout/Header.vue`의 `주요 메뉴` 하나가 데스크톱에서는 상단 바, 760px 이하에서는 하단 탭 바로 표시된다. 화면 아래에 고정하는 요소는 `--dock-space`만큼 띄워 탭 바에 가려지지 않게 한다. 색·글자 크기·모서리는 `assets/styles/tokens.css`가 라이트/다크 값을 소유하고 컴포넌트는 토큰 이름만 쓴다. 반투명 효과는 상단 바와 탭 바에만 쓴다.
+
+검증: `ThemeContrast.spec.js`(두 모드의 글자 대비 4.5:1·포커스 3:1), `app-shell.spec.js`(첫 화면·탭 바·지원 버튼·현재 위치·로그인 복귀·다크 모드), `DiscoveryLanding.spec.js`, `discovery-landing.spec.js`, 기존 responsive suite. [작업 기록](../plans/apple-style-interface.md).
+

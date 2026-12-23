@@ -21,12 +21,11 @@
     <section v-if="referenceUrls.length" aria-label="보조 출처"><h2>참고 자료</h2><ul><li v-for="url in referenceUrls" :key="url"><a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></li></ul></section>
     <section class="detail-announce-content"><h2>상세 내용</h2><SafeHtml images :content="announcement.content ?? ''" /></section>
     <RelatedQuestionLinks :languages="announcement.language ?? []" />
-    <div class="apply-bar"><span v-if="applicationUrl" class="field-hint">{{ currentRecruitmentState === 'CLOSED' ? '모집이 종료되었습니다. 원문에서 최신 상태를 확인하세요.' : currentRecruitmentState === 'OPEN' ? '원문 공고에서 상세 내용을 확인하고 지원하세요. 새 탭으로 열립니다.' : '모집 시작 전이거나 일정 확인이 필요합니다. 원문을 확인하세요.' }}</span><a v-if="applicationUrl" :href="applicationUrl" class="button button-primary" target="_blank" rel="noopener noreferrer">{{ currentRecruitmentState === 'OPEN' ? '지원하기' : '원문 확인' }}</a><span v-else class="field-hint">지원 링크가 없습니다.</span>
-      <div class="apply-tools">
-        <button type="button" class="apply-tool" data-test="copy-link" @click="copyLink">링크 복사</button>
-        <a v-if="calendarHref" class="apply-tool" data-test="deadline-calendar" :href="calendarHref" :download="`demp-deadline-${announcementId}.ics`">마감일 캘린더에 추가</a>
-        <span class="apply-tool-status" role="status" aria-live="polite" data-test="copy-status">{{ copyStatus }}</span>
-      </div>
+    <div class="apply-bar"><span v-if="applicationUrl" class="field-hint">{{ currentRecruitmentState === 'CLOSED' ? '모집이 종료되었습니다. 원문에서 최신 상태를 확인하세요.' : currentRecruitmentState === 'OPEN' ? '원문 공고에서 상세 내용을 확인하고 지원하세요. 새 탭으로 열립니다.' : '모집 시작 전이거나 일정 확인이 필요합니다. 원문을 확인하세요.' }}</span><a v-if="applicationUrl" :href="applicationUrl" class="button button-primary" target="_blank" rel="noopener noreferrer">{{ currentRecruitmentState === 'OPEN' ? '지원하기' : '원문 확인' }}</a><span v-else class="field-hint">지원 링크가 없습니다.</span></div>
+    <div class="apply-tools">
+      <button type="button" class="apply-tool" data-test="copy-link" @click="copyLink">링크 복사</button>
+      <a v-if="calendarHref" class="apply-tool" data-test="deadline-calendar" :href="calendarHref" :download="`demp-deadline-${announcementId}.ics`">마감일 캘린더에 추가</a>
+      <span class="apply-tool-status" role="status" aria-live="polite" data-test="copy-status">{{ copyStatus }}</span>
     </div>
     <AnnouncementReportForm :key="String($route.params.itemId)" :id="String($route.params.itemId)" />
   </article>
@@ -126,19 +125,27 @@ export default defineComponent({
 
 <style scoped>
 /* The current recruitment state reads as one more badge beside audience and employment type. */
-.recruitment-badge { background: #f1f5f9; color: #475569; }
-.recruitment-badge[data-state="OPEN"] { background: #dcfce7; color: #166534; }
-.recruitment-badge[data-state="UPCOMING"] { background: #dbeafe; color: #1e40af; }
-.detail-bookmark { margin-top: 20px; }
-.detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
-.detail-facts dt { font-size: 12px; color: var(--meta); margin-bottom: 4px; }
-.detail-facts dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.recruitment-badge { background: var(--neutral-soft); color: var(--muted); }
+.recruitment-badge[data-state="OPEN"] { background: var(--success-soft); color: var(--success); }
+.recruitment-badge[data-state="UPCOMING"] { background: var(--info-soft); color: var(--info); }
+.detail-bookmark { margin-top: 18px; }
+.detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.detail-facts dt { margin-bottom: 2px; color: var(--meta); font-size: var(--text-footnote); }
+.detail-facts dd { margin: 0; font-size: var(--text-callout); font-weight: 600; overflow-wrap: anywhere; }
 .detail-facts dd.is-urgent { color: var(--danger); }
-.apply-bar { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding-bottom: 16px; }
-.apply-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; flex-basis: 100%; justify-content: flex-end; }
-.apply-tool { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.apply-tool:hover { color: var(--primary); }
-.apply-tool-status { font-size: 12px; color: var(--meta); }
+/* The bar meets the card edges and stays above the tab bar on narrow screens. */
+.apply-bar { position: sticky; bottom: var(--dock-space); z-index: 2; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px 16px; margin-inline: -32px; padding: 16px 32px; border-top: 1px solid var(--line); background: var(--surface); }
+.apply-bar .field-hint { flex: 1 1 240px; min-width: 0; }
+.apply-bar > .button { flex-shrink: 0; min-width: 180px; min-height: 48px; }
+.apply-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 20px; }
+.apply-tool { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: var(--text-subhead); font-weight: 500; }
+.apply-tool-status { color: var(--meta); font-size: var(--text-footnote); }
 .apply-tool-status:empty { display: none; }
-@media (max-width: 640px) { .detail-facts { grid-template-columns: 1fr; } .apply-tools { justify-content: flex-start; } }
+@media (max-width: 1000px) { .apply-bar { margin-inline: -24px; padding-inline: 24px; } }
+@media (max-width: 760px) {
+  .apply-bar { flex-wrap: nowrap; margin-inline: -20px; padding: 12px 20px; }
+  .apply-bar .field-hint { flex-basis: 0; }
+  .apply-bar > .button { min-width: 124px; }
+  .apply-tools { justify-content: flex-start; }
+}
 </style>

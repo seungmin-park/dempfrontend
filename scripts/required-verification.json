@@ -1,5 +1,6 @@
 {
   "unitFiles": [
+    "tests/unit/ThemeContrast.spec.js",
     "tests/unit/AccountForm.spec.js",
     "tests/unit/AdminAccess.spec.js",
     "tests/unit/AdminOperations.spec.js",
@@ -200,6 +201,13 @@
     }
   ],
   "e2eTests": [
+    {"file": "app-shell.spec.js", "title": "390px: 스크롤하지 않아도 검색창과 첫 공고의 제목이 보인다"},
+    {"file": "app-shell.spec.js", "title": "1440px: 스크롤하지 않아도 검색창과 첫 공고의 제목이 보인다"},
+    {"file": "app-shell.spec.js", "title": "320px: 주요 메뉴는 화면 아래에 남고 상단 바는 한 줄이다"},
+    {"file": "app-shell.spec.js", "title": "390px: 주요 메뉴는 화면 아래에 남고 상단 바는 한 줄이다"},
+    {"file": "app-shell.spec.js", "title": "모바일 상세의 지원 버튼은 하단 메뉴에 가려지지 않는다"},
+    {"file": "app-shell.spec.js", "title": "비로그인 상태에서 관심 공고 메뉴를 누르면 로그인 뒤 관심 공고로 돌아올 경로를 보존한다"},
+    {"file": "app-shell.spec.js", "title": "시스템이 다크 모드면 배경은 어둡고 제목은 밝게 표시한다"},
     {
       "file": "announcement-filters.spec.js",
       "title": "검색 초안은 다른 필터 선택에 섞이지 않고 제출·개별 해제·뒤로 가기로 URL과 API에 복원된다"

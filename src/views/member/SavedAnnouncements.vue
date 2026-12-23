@@ -46,16 +46,18 @@ const { recruitmentNow } = useRecruitmentTime();
 <style scoped>
 .saved-page { max-width: 980px; margin-inline: auto; }
 .saved-page-embedded { width: 100%; }
-.saved-page .page-heading { margin-bottom: 20px; }
-.saved-list { list-style: none; padding: 0; display: grid; gap: 16px; }
-.saved-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: start; border: 1px solid var(--line); padding: 24px; border-radius: 12px; background: var(--surface); }
+.saved-page .page-heading { margin-bottom: 16px; }
+.saved-page .page-heading p { font-size: var(--text-callout); }
+.saved-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.saved-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 2px 24px; padding: 20px 24px; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
 .saved-card > :not(.bookmark-control) { grid-column: 1; }
 .saved-card > .bookmark-control { grid-column: 2; grid-row: 1 / span 4; }
-.saved-card h2 { margin-top: 0; overflow-wrap: anywhere; }
-.compare-select { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.saved-card h2 { color: var(--ink); font-size: var(--text-body); overflow-wrap: anywhere; }
+.saved-card p { color: var(--muted); font-size: var(--text-subhead); }
+.compare-select { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--text-subhead); cursor: pointer; }
 .compare-select:has(input:disabled) { cursor: not-allowed; opacity: .6; }
-.compare-bar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 13px; }
-.compare-bar > span:first-child { font-weight: 650; }
-.compare-clear { margin-left: auto; min-height: 44px; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
-@media (max-width: 700px) { .saved-card { grid-template-columns: minmax(0, 1fr); padding: 20px; } .saved-card > .bookmark-control { grid-column: 1; grid-row: auto; margin-top: 8px; } }
+.compare-bar { position: sticky; bottom: calc(var(--dock-space) + 8px); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; padding: 12px 16px 12px 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--elevated); box-shadow: var(--shadow-float); font-size: var(--text-subhead); }
+.compare-bar > span:first-child { font-weight: 600; }
+.compare-clear { min-height: 44px; margin-left: auto; border: 0; background: transparent; color: var(--primary); font-size: var(--text-subhead); }
+@media (max-width: 760px) { .saved-card { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; } .saved-card > .bookmark-control { grid-column: 1; grid-row: auto; margin-top: 4px; } }
 </style>
