@@ -123,6 +123,11 @@ export default defineComponent({
       const generation = ++this.usernameCheckGeneration;
       this.error = '';
       this.checkedUsername = false;
+      if (!this.username.trim()) {
+        this.error = '아이디를 입력한 뒤 중복 검사를 진행해 주세요.';
+        (this.$el as HTMLElement).querySelector<HTMLInputElement>('#username')?.focus();
+        return;
+      }
       checkUsername(this.username).then(res => {
         if (generation !== this.usernameCheckGeneration) return;
         this.checkedUsername = res.data;
