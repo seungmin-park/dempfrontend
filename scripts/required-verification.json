@@ -203,6 +203,9 @@
     }
   ],
   "e2eTests": [
+    {"file": "visual-consistency.spec.js", "title": "dark: 펼친 필터 안의 검색 칸은 목록 배경과 구분된다"},
+    {"file": "visual-consistency.spec.js", "title": "light: 필터·해시태그·테마의 펼친 목록은 같은 모양이다"},
+    {"file": "visual-consistency.spec.js", "title": "dark: 필터·해시태그·테마의 펼친 목록은 같은 모양이다"},
     {"file": "visual-consistency.spec.js", "title": "light: 공고·질문·운영 화면의 검색창과 검색 버튼은 같은 모양이다"},
     {"file": "visual-consistency.spec.js", "title": "dark: 공고·질문·운영 화면의 검색창과 검색 버튼은 같은 모양이다"},
     {"file": "visual-consistency.spec.js", "title": "light: 화면 안의 선택 탭은 선택한 항목을 같은 모양으로 보여준다"},

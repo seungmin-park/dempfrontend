@@ -66,6 +66,39 @@ for (const colorScheme of ['light', 'dark']) {
   });
 }
 
+for (const colorScheme of ['light', 'dark']) {
+  test(`${colorScheme}: 필터·해시태그·테마의 펼친 목록은 같은 모양이다`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    const box = ['backgroundColor', 'borderRadius', 'borderTopColor', 'boxShadow', 'paddingTop'], row = ['height', 'borderRadius', 'fontSize', 'backgroundColor', 'color', 'paddingLeft'];
+    const shape = async (list, selected) => { await page.mouse.move(0, 800); return { box: await look(list, box), selected: await look(selected, row) }; };
+    await open(page, '/');
+    await page.getByRole('button', { name: '모집 상태', exact: true }).click();
+    const filter = await shape(page.locator('#status-filter-panel'), page.locator('#status-filter-panel label').filter({ has: page.locator(':checked') }));
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: /^화면 테마/ }).click();
+    const theme = await shape(page.getByRole('menu', { name: '화면 테마' }), page.getByRole('menuitemradio', { checked: true }));
+    await open(page, '/question?hashtags=JAVA');
+    await page.getByRole('button', { name: '해시태그', exact: true }).click();
+    await expect(page.getByRole('checkbox', { name: 'JAVA' })).toBeChecked();
+    const hashtags = await shape(page.locator('.question-control > div'), page.locator('.question-control label').filter({ hasText: 'JAVA' }));
+    expect(theme).toEqual(filter);
+    expect(hashtags).toEqual(filter);
+  });
+
+  test(`${colorScheme}: 펼친 필터 안의 검색 칸은 목록 배경과 구분된다`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    const level = locator => locator.evaluate(element => Number(getComputedStyle(element).backgroundColor.match(/\d+/)[0]));
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, '/');
+      if (width === 390) await page.getByRole('button', { name: '필터 열기' }).click();
+      await page.getByRole('button', { name: '기술 스택', exact: true }).click();
+      const difference = Math.abs(await level(page.getByLabel('기술 스택 검색')) - await level(page.locator('.filter-popover')));
+      expect(difference, `${width}px`).toBeGreaterThanOrEqual(12);
+    }
+  });
+}
+
 test('이전 화면으로 가는 링크는 모든 하위 화면에서 본문 왼쪽 위에 같은 모양으로 있다', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
