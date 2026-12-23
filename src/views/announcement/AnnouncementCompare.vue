@@ -1,10 +1,10 @@
 <template>
   <div class="page compare-page">
-    <header class="page-heading compare-heading">
-      <div><h1>공고 비교</h1><p>관심 공고에서 고른 공고의 조건을 같은 기준으로 나란히 봅니다. 지원 전에는 원문에서 최신 내용을 확인하세요.</p></div>
-      <RouterLink class="button button-secondary" :to="savedLink">관심 공고로 돌아가기</RouterLink>
+    <BackLink label="관심 공고로 돌아가기" :to="savedLink" />
+    <header class="page-heading">
+      <h1>공고 비교</h1><p>관심 공고에서 고른 공고의 조건을 같은 기준으로 나란히 봅니다. 지원 전에는 원문에서 최신 내용을 확인하세요.</p>
     </header>
-    <p v-if="ids.length < 2" role="status" class="compare-empty">비교하려면 관심 공고에서 2개 이상, 최대 4개까지 골라 주세요. <RouterLink :to="savedLink">관심 공고에서 고르기</RouterLink></p>
+    <p v-if="ids.length < 2" role="status" class="state-panel">비교하려면 관심 공고에서 2개 이상, 최대 4개까지 골라 주세요. <RouterLink :to="savedLink">관심 공고에서 고르기</RouterLink></p>
     <div v-else class="compare-scroll" role="region" aria-label="공고 비교 표" tabindex="0">
       <table class="compare-table">
         <thead>
@@ -28,6 +28,7 @@
 import { computed } from 'vue';
 import type { DeepReadonly } from 'vue';
 import { RouterLink } from 'vue-router';
+import BackLink from '@/components/common/BackLink.vue';
 import { useAnnouncementComparison, type ComparisonColumn } from '@/composables/useAnnouncementComparison';
 import { useRecruitmentTime } from '@/composables/useRecruitmentTime';
 import { comparisonRows } from '@/presentation/announcementComparison';
@@ -41,9 +42,6 @@ const idsWithout = (id: number) => props.ids.filter(selected => selected !== id)
 const columnLabel = (column: DeepReadonly<ComparisonColumn>) => column.status === 'loaded' ? column.announcement.title || '제목 없음' : `공고 ${column.id}`;
 </script>
 <style scoped>
-.compare-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.compare-heading p { font-size: var(--text-callout); }
-.compare-empty { padding: 28px 24px; border-radius: var(--radius-card); background: var(--surface); }
 .compare-scroll { overflow-x: auto; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
 .compare-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--text-subhead); }
 .compare-table th, .compare-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }

@@ -1,4 +1,4 @@
-<template><div class="page article-page"><div class="back-row"><questionReturn /></div><questionDetail @ready="detailReady = $event" /><questionAnswer v-if="detailReady" :question-id="questionId" :username="username" /></div></template>
+<template><div class="page page-reading"><questionReturn /><questionDetail @ready="detailReady = $event" /><questionAnswer v-if="detailReady" :question-id="questionId" :username="username" /></div></template>
 <script lang="ts">
 import { defineComponent } from "vue";
 import { routeId } from '@/router/query';

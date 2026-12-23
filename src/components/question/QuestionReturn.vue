@@ -1,7 +1,8 @@
 <template>
-  <button class="button button-quiet question-answer-btn" @click="$router.go(-1)">돌아가기</button>
+  <BackLink label="돌아가기" @back="$router.go(-1)" />
 </template>
 <script lang="ts">
 import { defineComponent } from "vue";
-export default defineComponent({});
+import BackLink from '@/components/common/BackLink.vue';
+export default defineComponent({ components: { BackLink } });
 </script>

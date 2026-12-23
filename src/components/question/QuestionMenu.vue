@@ -1,8 +1,8 @@
 <template>
-  <nav class="question-menu" aria-label="질문 정렬">
+  <nav class="segmented" aria-label="질문 정렬">
     <router-link v-for="tab in tabs" :key="tab.orderBy" v-slot="{ href, navigate }" custom
       :to="{ path: '/question', query: { orderBy: tab.orderBy, hashtags: $route.query.hashtags } }">
-      <a class="question-menus" :class="{ 'is-active': selected === tab.orderBy }" :href="href"
+      <a :href="href"
         :aria-current="selected === tab.orderBy ? 'page' : undefined" @click="navigate">{{ tab.label }}</a>
     </router-link>
   </nav>

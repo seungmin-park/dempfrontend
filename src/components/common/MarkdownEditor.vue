@@ -4,7 +4,7 @@
       <div class="editor-tools" role="group" aria-label="본문 서식">
         <button v-for="tool in tools" :key="tool.label" type="button" :aria-label="tool.label" :title="tool.label" :disabled="disabled" @mousedown.prevent @click="applyTool(tool)"><AppIcon :name="tool.icon" :size="18" /></button>
       </div>
-      <div class="editor-modes" role="group" aria-label="편집기 보기">
+      <div class="segmented" role="group" aria-label="편집기 보기">
         <button v-for="view in views" :key="view.value" type="button" :aria-label="view.label" :aria-pressed="mode === view.value" @click="mode = view.value">{{ view.text }}</button>
       </div>
     </div>
@@ -64,14 +64,11 @@ function onKeydown(event: KeyboardEvent) {
 }
 </script>
 <style scoped>
-.markdown-editor { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.markdown-editor { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }
 .editor-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-.editor-tools, .editor-modes { display: flex; align-items: center; gap: 2px; }
+.editor-tools { display: flex; align-items: center; gap: 2px; }
 .editor-tools { flex-wrap: wrap; min-width: 0; }
 .editor-tools button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--muted); }
-.editor-modes { padding: 2px; border-radius: var(--radius-pill); background: var(--field); }
-.editor-modes button { min-height: 36px; padding: 5px 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font-size: var(--text-footnote); font-weight: 600; }
-.editor-modes button[aria-pressed=true] { background: var(--segment); color: var(--ink); box-shadow: var(--shadow-segment); }
 .editor-canvas { display: grid; grid-template-columns: minmax(0, 1fr); }
 .markdown-editor--split .editor-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .editor-canvas textarea { width: 100%; min-height: 340px; padding: 20px; resize: vertical; border: 0; border-radius: 0; background: transparent; font: var(--text-callout)/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; outline-offset: -3px; }

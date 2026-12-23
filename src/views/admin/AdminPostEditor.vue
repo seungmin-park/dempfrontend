@@ -1,7 +1,8 @@
 <template>
   <AsyncState :loading="loading" :error="loadError" @retry="load" />
   <div v-if="item && !loading && !loadError">
-    <div class="admin-section-heading"><div><h2>{{ kind === 'questions' ? '질문' : '답변' }} 내용·수정</h2><p>작성자 {{ item.username }} · #{{ item.id }}</p></div><router-link class="button button-secondary" :to="`/admin/${kind}`">목록</router-link></div>
+    <BackLink :to="`/admin/${kind}`" label="목록으로 돌아가기" />
+    <div class="admin-section-heading"><div><h2>{{ kind === 'questions' ? '질문' : '답변' }} 내용·수정</h2><p>작성자 {{ item.username }} · #{{ item.id }}</p></div></div>
     <details class="admin-original"><summary>현재 저장된 내용 보기</summary><SafeHtml :content="item.content || ''" /></details>
     <form class="write-form" @submit.prevent="save">
       <div class="field"><label for="admin-title">{{ kind === 'questions' ? '질문 제목' : '연결된 질문' }}</label><input id="admin-title" v-model="title" required :readonly="kind === 'answers'" :disabled="saving" /></div>
@@ -18,10 +19,11 @@ import { fetchAdminPost, saveAdminPost, type AdminPost, type PostKind } from '@/
 import { markdownFromHtml, renderMarkdown } from '@/content/markdown';
 import { requestErrorMessage, mutationErrorMessage } from '@/presentation/requestError';
 import MarkdownEditor from '@/components/common/MarkdownEditor.vue';
+import BackLink from '@/components/common/BackLink.vue';
 import AsyncState from '@/components/common/AsyncState.vue';
 import SafeHtml from '@/components/common/SafeHtml.vue';
 export default defineComponent({
-  components: { MarkdownEditor, AsyncState, SafeHtml },
+  components: { BackLink, MarkdownEditor, AsyncState, SafeHtml },
   props: { kind: { type: String as PropType<PostKind>, required: true } },
   data: () => ({ item: null as AdminPost | null, title: '', content: '', loading: true, loadError: '', error: '', saving: false, generation: 0 }),
   mounted() { this.load(); }, beforeUnmount() { this.generation++; },

@@ -63,7 +63,7 @@ export default defineComponent({
 .comp_hashtag:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tag-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; min-height: 32px; padding: 2px 4px 2px 12px; border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); }
 .tag { min-height: 0; padding: 0; background: transparent; overflow-wrap: anywhere; }
-.tag-chip button { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 18px; }
+.tag-chip button { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: var(--text-body); }
 .inp { flex: 1 1 160px; min-width: 0; }
 .inp input { min-height: 32px; padding: 3px 0; border: 0; border-radius: 0; background: transparent; line-height: 24px; }
 .inp input:focus-visible { outline: 0; }

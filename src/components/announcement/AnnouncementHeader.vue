@@ -1,11 +1,11 @@
 <template>
   <section class="discovery-filters" aria-label="공고 검색 조건">
-    <div class="discovery-modes" role="group" aria-label="공고 종류">
+    <div class="segmented discovery-modes" role="group" aria-label="공고 종류">
       <label :class="{ active: !filters.announcementType }"><input type="radio" name="announcement-mode" value="" v-model="filters.announcementType" @change="changeMode" />전체</label>
       <label :class="{ active: filters.announcementType === 'EMP' }"><input id="emp" type="radio" name="announcement-mode" value="EMP" v-model="filters.announcementType" @change="changeMode" /><AppIcon name="briefcase" :size="17" />채용</label>
       <label :class="{ active: filters.announcementType === 'EDU' }"><input id="edu" type="radio" name="announcement-mode" value="EDU" v-model="filters.announcementType" @change="changeMode" /><AppIcon name="book" :size="17" />부트캠프</label>
     </div>
-    <form class="discovery-search" @submit.prevent="submitSearch"><AppIcon name="search" :size="20" /><input aria-label="공고 검색어" v-model="searchTitle" :placeholder="filters.announcementType === 'EDU' ? '과정명, 교육기관으로 검색' : '공고명, 회사명으로 검색'" /><button class="button button-primary" type="submit">검색</button><button type="button" class="button button-secondary mobile-filter-toggle" aria-label="필터 열기" :aria-expanded="mobileOpen" aria-controls="filter-options" @click="toggleMobileFilters"><AppIcon name="filter" :size="20" /></button></form>
+    <form class="search-bar discovery-search" @submit.prevent="submitSearch"><span class="search-field"><AppIcon name="search" :size="20" /><input aria-label="공고 검색어" v-model="searchTitle" :placeholder="filters.announcementType === 'EDU' ? '과정명, 교육기관으로 검색' : '공고명, 회사명으로 검색'" /></span><button class="button button-primary" type="submit">검색</button><button type="button" class="button button-secondary mobile-filter-toggle" aria-label="필터 열기" :aria-expanded="mobileOpen" aria-controls="filter-options" @click="toggleMobileFilters"><AppIcon name="filter" :size="20" /></button></form>
     <div ref="filterControls" id="filter-options" class="filter-options" :class="{ 'is-open': mobileOpen }">
       <div class="filter-group" :class="{ 'is-open': openFilter === 'positions' }">
         <button id="positions-filter-button" type="button" class="filter-trigger" :class="{ 'is-active': filters.positions.length }" aria-label="직무·분야" aria-describedby="positions-filter-value" aria-controls="positions-filter-panel" :aria-expanded="openFilter === 'positions'" @click="toggleFilter('positions')"><span>직무·분야</span><span id="positions-filter-value" class="filter-value">{{ filters.positions.length ? `${filters.positions.length}개 선택` : '전체' }}</span><AppIcon name="chevron" :size="15" /></button>
@@ -159,9 +159,9 @@ export default defineComponent({
   gap: 8px;
   width: 100%;
   height: 44px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-card);
@@ -187,7 +187,7 @@ export default defineComponent({
   padding: 16px;
   background: var(--elevated);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-panel);
   box-shadow: var(--shadow-float);
 }
 .position-options { width: 360px; }

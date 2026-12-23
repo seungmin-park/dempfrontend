@@ -77,5 +77,18 @@
 
 테마는 기본으로 시스템 설정을 따른다. 상단 바의 `ThemeSelect`에서 시스템 설정·라이트·다크를 고르면 `useThemePreference`가 이 기기의 `demp:theme`에 저장하고 `data-theme`을 바꾼다. 색 값은 `light-dark()` 한 줄에 두 모드를 함께 두므로 선택은 `color-scheme`만 바꾼다. `index.html`의 짧은 스크립트는 첫 화면이 다른 테마로 깜빡이지 않게 저장 값을 먼저 적용한다. 검증: `ThemeSelect.spec.js`, `theme-preference.spec.js`. `tokens.css` 밖에 색을 직접 적으면 `ThemeContrast.spec.js`가 파일과 값을 알려 주며 실패한다. 새 색이 필요하면 토큰을 추가한다.
 
+같은 역할은 모든 화면에서 같은 요소를 쓴다. 새 화면을 만들 때도 아래 요소를 먼저 쓰고 화면별 모양을 다시 만들지 않는다.
+
+| 역할 | 공용 요소 |
+| --- | --- |
+| 화면 안의 선택 탭 | `main.css`의 `.segmented` |
+| 검색창과 옆의 선택 상자·버튼 | `main.css`의 `.search-bar`, `.search-field` |
+| 이전 화면으로 가기 | `components/common/BackLink.vue`. 본문 왼쪽 위, `~로 돌아가기` |
+| 목록 속 공고 | `components/announcement/AnnouncementCard.vue`. 홈과 관심 공고가 함께 쓴다 |
+| 화면 폭 | `.page`(목록·표), `.page.page-reading`(읽기·쓰기·계정) |
+| 모서리·글자 크기 | `tokens.css`의 `--radius-*`, `--text-*`. 페이지 배경 위 조작 요소는 알약, 카드 안 입력은 `--radius-control` |
+
+`VisualConsistency.spec.js`가 토큰 밖의 값과 중복된 탭 스타일을 거절하고, `visual-consistency.spec.js`가 두 테마에서 실제로 그려진 모양을 화면끼리 비교한다.
+
 검증: `ThemeContrast.spec.js`(두 모드의 글자 대비 4.5:1·포커스 3:1), `app-shell.spec.js`(첫 화면·탭 바·지원 버튼·현재 위치·로그인 복귀·다크 모드), `DiscoveryLanding.spec.js`, `discovery-landing.spec.js`, 기존 responsive suite. [작업 기록](../plans/apple-style-interface.md).
 

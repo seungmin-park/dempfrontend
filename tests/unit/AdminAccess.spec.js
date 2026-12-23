@@ -4,7 +4,7 @@ import AdminLayout from '@/views/admin/AdminLayout.vue';
 import { createAuthGuard, router } from '@/router';
 vi.mock('axios');
 beforeEach(() => { axios.get.mockReset(); });
-const options = { global: { stubs: { RouterView: { template: '<div data-test="admin-content">운영 데이터</div>' }, RouterLink: true }, mocks: { $store: { state: { Login: { token: 'forged', username: 'user', roles: ['ROLE_ADMIN'] } } } } } };
+const options = { global: { stubs: { RouterView: { template: '<div data-test="admin-content">운영 데이터</div>' }, RouterLink: true }, mocks: { $route: { path: '/admin' }, $store: { state: { Login: { token: 'forged', username: 'user', roles: ['ROLE_ADMIN'] } } } } } };
 it('localStorage 역할 대신 서버 권한 확인이 끝나야 운영 화면을 표시한다', async () => {
   let finish;
   axios.get.mockImplementation(() => new Promise(resolve => { finish = resolve; }));

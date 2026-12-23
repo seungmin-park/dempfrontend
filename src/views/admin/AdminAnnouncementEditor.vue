@@ -1,7 +1,8 @@
 <template>
   <AsyncState :loading="loading" :error="loadError" @retry="load" />
   <template v-if="!loading && !loadError">
-    <div class="admin-section-heading"><div><h2>{{ editing ? '공고 내용·수정' : '새 공고 등록' }}</h2><p>채용 공고와 교육·부트캠프를 관리하세요.</p></div><router-link class="button button-secondary" to="/admin/announcements">목록</router-link></div>
+    <BackLink to="/admin/announcements" label="목록으로 돌아가기" />
+    <div class="admin-section-heading"><div><h2>{{ editing ? '공고 내용·수정' : '새 공고 등록' }}</h2><p>채용 공고와 교육·부트캠프를 관리하세요.</p></div></div>
     <form ref="announcementForm" class="write-form announcement-admin-form" @submit.prevent="save">
       <fieldset class="announcement-form-section">
         <legend>기본 정보</legend>
@@ -95,11 +96,12 @@ import { formatPosition } from '@/presentation/positions';
 import { employmentTypeLabels, formatLanguages, formatRecruitDate } from '@/presentation/announcement';
 import positions from '@/data/positions';
 import AnnouncementBodyEditor from '@/components/announcement/AnnouncementBodyEditor.vue';
+import BackLink from '@/components/common/BackLink.vue';
 import AsyncState from '@/components/common/AsyncState.vue';
 import CompanyImage from '@/components/common/CompanyImage.vue';
 function blankForm(): AnnouncementForm { return { salaryPeriod: 'YEAR', roles: [], referenceUrls: [], workPeriod: '', conversionNote: '', employmentType: null, recruitmentClosed: false, recruitmentAudience: null, cohort: '', stipendAmount: null, stipendNote: '', publicationStatus: 'DRAFT', sourceName: '', sourceIdentifier: '', applicationUrl: '', sourceVerified: false, title: '', company: '', type: 'EMP', position: '', minCareer: 0, maxCareer: 0, payment: null, salaryMax: null, accessUrl: '', deadlineMode: 'FIXED', startedDate: null, deadLineDate: null, content: '', language: [], image: null }; }
 export default defineComponent({
-  components: { RecruitmentFactsFields, EducationFields, RecruitmentDateTimeField, TechnologySelector, CompensationFields, AnnouncementBodyEditor, AsyncState, CompanyImage },
+  components: { BackLink, RecruitmentFactsFields, EducationFields, RecruitmentDateTimeField, TechnologySelector, CompensationFields, AnnouncementBodyEditor, AsyncState, CompanyImage },
   data: () => ({ employmentTypeLabels, publicationLabels, history: [] as PublicationRevision[], historyError: '', historyLoaded: false, form: blankForm(), selectedLanguages: [] as Language[], bodyImages: [] as File[], imageUrl: '', loading: false, saving: false, loadError: '', error: '', errors: {} as Record<string,string>, generation: 0, positions,
     textFields: [{ key: 'title', label: '제목' }, { key: 'company', label: '회사·교육기관' }] as const,
     dateFields: [{ key: 'startedDate', label: '모집 시작' }, { key: 'deadLineDate', label: '모집 마감' }] as const,

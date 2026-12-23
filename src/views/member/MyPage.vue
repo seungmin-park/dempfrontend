@@ -1,14 +1,14 @@
 <template>
-  <section class="page account-page">
+  <section class="page page-reading">
     <div class="page-heading"><h1>마이페이지</h1><p>저장한 공고를 다시 보고 계정 정보를 관리하세요.</p></div>
-    <nav class="account-section-nav" aria-label="마이페이지 메뉴">
+    <nav class="segmented account-section-nav" aria-label="마이페이지 메뉴">
       <router-link :to="{ path: '/mypage', query: { tab: 'saved' } }" :aria-current="selectedTab === 'saved' ? 'page' : undefined">관심 공고</router-link>
       <router-link to="/mypage" :aria-current="selectedTab === 'settings' ? 'page' : undefined">계정 설정</router-link>
     </nav>
     <section v-if="passwordChanged" class="account-panel" role="status"><h2>비밀번호를 변경했습니다.</h2><p>모든 기기의 기존 로그인이 만료됐습니다. 새 비밀번호로 다시 로그인해 주세요.</p><router-link class="button button-primary" :to="{ path: '/login', query: { redirect: '/mypage' } }">다시 로그인</router-link></section>
     <SavedAnnouncements v-else-if="selectedTab === 'saved'" embedded :compare-ids="compareIds" @update:compare-ids="updateCompareIds" />
-    <p v-else-if="loading" role="status">회원 정보를 불러오는 중입니다.</p>
-    <div v-else-if="loadError" role="alert"><p>{{ loadError }}</p><button class="button" data-test="retry-profile" @click="load">다시 시도</button></div>
+    <p v-else-if="loading" class="state-panel" role="status">회원 정보를 불러오는 중입니다.</p>
+    <div v-else-if="loadError" class="state-panel" role="alert"><p>{{ loadError }}</p><button class="button button-secondary" data-test="retry-profile" @click="load">다시 시도</button></div>
     <div v-else-if="profile" class="account-settings">
       <section class="account-panel"><h2>회원 정보</h2><dl class="account-facts"><div><dt>아이디</dt><dd>{{ profile.username }}</dd></div><div><dt>회원 구분</dt><dd>{{ profile.admin ? '관리자' : '일반 회원' }}</dd></div></dl>
         <form data-test="nickname-form" @submit.prevent="saveNickname"><label for="nickname">닉네임</label><input id="nickname" v-model="nickname" maxlength="30" autocomplete="nickname" placeholder="사용할 닉네임을 입력하세요" :disabled="busy" aria-describedby="nickname-help nickname-result" @input="storeDraft"><p id="nickname-help" class="field-help">1~30자. 로그인 아이디는 변경되지 않습니다.</p><p id="nickname-result" :role="nicknameError ? 'alert' : 'status'">{{ nicknameError || nicknameMessage }}</p><button class="button button-primary" :disabled="busy">닉네임 저장</button></form>
@@ -43,11 +43,7 @@ const { profile, loading, loadError, nickname, nicknameError, nicknameMessage, c
   = useMemberAccount(() => store.state.Login.token, () => store.state.Login.username, () => store.commit('Login/logout'));
 </script>
 <style scoped>
-.account-page { max-width: 980px; }
-.account-section-nav { display: flex; width: fit-content; max-width: 100%; gap: 2px; margin-bottom: 24px; padding: 2px; border-radius: var(--radius-pill); background: var(--field); }
-.account-section-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 20px; border-radius: var(--radius-pill); color: var(--muted); font-size: var(--text-subhead); font-weight: 500; }
-.account-section-nav a[aria-current="page"] { background: var(--segment); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-segment); }
-.account-settings { max-width: 640px; }
+.account-section-nav { margin-bottom: 24px; }
 .password-settings { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
 .account-panel { min-width: 0; padding: 28px; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
 .account-panel form { display: grid; gap: 10px; margin-top: 16px; }
