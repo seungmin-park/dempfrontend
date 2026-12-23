@@ -140,7 +140,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', onOutsidePoi
 
 <style scoped>
 .recruitment-datetime { position: relative; min-width: 0; }
-.recruitment-datetime > label { display: block; font-size: var(--text-footnote); font-weight: 600; margin-bottom: 8px; }
+.recruitment-datetime > label { display: block; font-size: var(--text-subhead); font-weight: 600; margin-bottom: 8px; }
 .datetime-input-row { display: flex; gap: 8px; }
 .datetime-input-row { flex-wrap: wrap; }
 .datetime-input-row input { min-width: 0; width: 100%; flex: 1 1 135px; }
@@ -148,10 +148,10 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', onOutsidePoi
 .datetime-help { font-size: var(--text-footnote); color: var(--muted); margin: 8px 0 0; }
 .datetime-input-row input::-webkit-calendar-picker-indicator { display: none; }
 .calendar-trigger { flex-shrink: 0; min-height: 44px; padding: 0 12px; background: var(--primary-soft); color: var(--primary); border: 0; border-radius: var(--radius-control); font-weight: 600; }
-.recruitment-calendar { position: absolute; top: 100%; left: 0; z-index: 12; width: min(310px, 100%); box-sizing: border-box; max-height: calc(100vh - 32px); overflow: auto; padding: 14px; margin-top: 8px; background: var(--elevated); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-float); }
+.recruitment-calendar { position: absolute; top: 100%; left: 0; z-index: 12; width: min(310px, 100%); box-sizing: border-box; max-height: calc(100vh - 32px); overflow: auto; padding: 14px; margin-top: 8px; background: var(--elevated); border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow-float); }
 .recruitment-calendar[data-placement=above] { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 8px; }
 .calendar-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.calendar-heading button { width: 40px; height: 40px; font-size: 24px; }
+.calendar-heading button { width: 40px; height: 40px; font-size: var(--text-title-2); }
 .calendar-heading strong { font-size: var(--text-callout); }
 .calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
 .calendar-weekdays { margin-bottom: 8px; color: var(--muted); font-size: var(--text-footnote); }

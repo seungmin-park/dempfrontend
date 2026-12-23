@@ -2,7 +2,7 @@
   <section class="announcement-editor" :aria-labelledby="`${id}-label`">
     <div class="body-editor-heading">
       <div><label :id="`${id}-label`" :for="id">{{ label }}</label><p>원문에서 확인한 핵심 내용을 정리해 주세요.</p></div>
-      <div class="body-editor-tabs" role="group" aria-label="본문 보기">
+      <div class="segmented" role="group" aria-label="본문 보기">
         <button type="button" :aria-pressed="!preview" @click="preview = false">작성</button>
         <button type="button" :aria-pressed="preview" @click="showPreview">미리보기</button>
       </div>

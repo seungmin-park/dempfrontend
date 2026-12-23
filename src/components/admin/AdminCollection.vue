@@ -2,7 +2,7 @@
   <div>
     <div class="admin-section-heading"><div><h2>{{ heading }}</h2><p>목록에서 내용을 확인하고 수정하거나 삭제할 수 있습니다.</p></div><router-link v-if="kind === 'announcements'" class="button button-primary" to="/admin/announcements/new">공고 등록</router-link></div>
     <p v-if="notice" class="admin-notice" role="status">{{ notice }}</p>
-    <form class="admin-search" @submit.prevent="search"><label class="sr-only" for="admin-search">제목·작성자 검색</label><input id="admin-search" v-model="term" :placeholder="kind === 'announcements' ? '공고 제목 또는 기관 검색' : '질문 제목 또는 작성자 검색'" /><select v-if="kind === 'announcements'" v-model="type" aria-label="공고 종류" @change="search"><option value="">전체 공고</option><option value="EMP">채용</option><option value="EDU">교육·부트캠프</option></select><select v-if="kind === 'announcements'" v-model="publicationStatus" aria-label="게시 상태 필터" @change="search"><option value="">전체 게시 상태</option><option v-for="(label, value) in publicationLabels" :key="value" :value="value">{{ label }}</option></select><button class="button button-primary" :disabled="busy">검색</button></form>
+    <form class="search-bar admin-search" @submit.prevent="search"><label class="sr-only" for="admin-search">제목·작성자 검색</label><span class="search-field"><AppIcon name="search" :size="20" /><input id="admin-search" v-model="term" :placeholder="kind === 'announcements' ? '공고 제목 또는 기관 검색' : '질문 제목 또는 작성자 검색'" /></span><select v-if="kind === 'announcements'" v-model="type" aria-label="공고 종류" @change="search"><option value="">전체 공고</option><option value="EMP">채용</option><option value="EDU">교육·부트캠프</option></select><select v-if="kind === 'announcements'" v-model="publicationStatus" aria-label="게시 상태 필터" @change="search"><option value="">전체 게시 상태</option><option v-for="(label, value) in publicationLabels" :key="value" :value="value">{{ label }}</option></select><button class="button button-primary" :disabled="busy">검색</button></form>
     <AsyncState :loading="loading" :error="error" @retry="load" />
     <template v-if="!loading && !error">
       <p v-if="!rows.length" class="state-panel">조건에 맞는 {{ heading }}이 없습니다.</p>
@@ -19,11 +19,12 @@ import { defineComponent, type PropType } from 'vue';
 import { fetchAdminAnnouncements, fetchAdminPosts, deleteAdminItem, type CollectionKind } from '@/api/admin';
 import { formatLanguages, formatRecruitDate } from '@/presentation/announcement';
 import { requestErrorMessage } from '@/presentation/requestError';
+import AppIcon from '@/components/common/AppIcon.vue';
 import AsyncState from '@/components/common/AsyncState.vue';
 import ConfirmDelete from './ConfirmDelete.vue';
 interface Row { id: number; title: string; subtitle: string; meta: string }
 export default defineComponent({
-  components: { AsyncState, ConfirmDelete },
+  components: { AppIcon, AsyncState, ConfirmDelete },
   props: { kind: { type: String as PropType<CollectionKind>, required: true } },
   data: () => ({ publicationLabels, publicationStatus: '', rows: [] as Row[], selected: null as Row | null, loading: true, busy: false, error: '', mutationError: '', notice: '', term: '', type: '', page: 0, last: true, total: undefined as number | undefined, generation: 0 }),
   computed: { heading(): string { return this.kind === 'announcements' ? '공고·부트캠프' : this.kind === 'questions' ? '질문' : '답변'; } },

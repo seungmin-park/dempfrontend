@@ -9,33 +9,9 @@
     </label>
   </div>
   <div ref="grid" class="job-grid" :aria-busy="loading">
-    <article v-for="notice in notices" :key="notice.id" class="item job-card" :data-announcement-id="notice.id" tabindex="0" role="link" :aria-label="notice.title ?? '공고 상세'" @click="openAnnouncementDetail(notice.id)" @keydown.enter="openAnnouncementDetail(notice.id)">
-      <div class="job-card-content">
-        <div class="job-card-heading">
-          <div class="item-image-box"><CompanyImage :src="notice.image" /></div>
-          <div class="job-card-identity">
-            <p v-if="notice.company" class="job-company">{{ notice.company }}</p>
-            <span class="job-position">{{ formatPosition(notice.position) }}</span>
-          </div>
-        </div>
-        <BookmarkButton :saved="bookmarks.saved(notice.id)" :busy="bookmarks.busy(notice.id)" :enabled="bookmarks.enabled(notice.id)" :error="bookmarks.error(notice.id)" @toggle="bookmarks.toggle(notice.id)" />
-        <h2 class="notice-title">{{ notice.title }}</h2>
-        <AnnouncementAudience :announcement="notice" />
-        <p class="job-stack" aria-label="기술 스택">{{ formatLanguages(notice.language) }}</p>
-        <div v-if="notice.announcementType === 'EDU' && notice.education" class="education-card-facts">
-          <span v-if="notice.education.deliveryMode">{{ educationLabel('deliveryMode', notice.education.deliveryMode) }}</span>
-          <span v-if="notice.education.region">{{ educationLabel('region', notice.education.region) }}</span>
-          <span v-if="notice.education.commitment">{{ educationLabel('commitment', notice.education.commitment) }}</span>
-          <span v-if="notice.education.learningStartDate">{{ notice.education.learningStartDate }} 개강</span>
-        </div>
-        <div class="job-card-facts">
-          <span v-if="typeof notice.hits === 'number'" class="job-view-count" aria-label="공고 조회수">조회 {{ notice.hits.toLocaleString() }}</span>
-          <span v-if="notice.announcementType === 'EDU'">{{ formatTuition(notice.payment) }}</span>
-          <span aria-label="현재 모집 상태">{{ recruitmentLabels[recruitmentState(notice, recruitmentNow)] }}</span>
-          <span v-if="!notice.recruitmentClosed" aria-label="모집 마감" class="job-deadline" :class="{ 'is-urgent': deadlineSummary(notice, recruitmentNow).urgent }">{{ deadlineSummary(notice, recruitmentNow).text }}</span>
-        </div>
-      </div>
-    </article>
+    <AnnouncementCard v-for="notice in notices" :key="notice.id" class="item" :announcement="notice" :now="recruitmentNow" :data-announcement-id="notice.id" tabindex="0" role="link" :aria-label="notice.title ?? '공고 상세'" @click="openAnnouncementDetail(notice.id)" @keydown.enter="openAnnouncementDetail(notice.id)">
+      <template #bookmark><BookmarkButton :saved="bookmarks.saved(notice.id)" :busy="bookmarks.busy(notice.id)" :enabled="bookmarks.enabled(notice.id)" :error="bookmarks.error(notice.id)" @toggle="bookmarks.toggle(notice.id)" /></template>
+    </AnnouncementCard>
   </div>
   <div ref="listEnd" data-test="list-end" aria-hidden="true" class="list-end"></div>
   <div class="list-status">
@@ -69,9 +45,6 @@ import { bookmarkReturnPath } from '@/router/authReturn';
 import { queryText } from '@/router/query';
 import { rememberListReturn, takeListReturn, type ListReturnPoint } from '@/router/listReturn';
 import { useRecruitmentTime } from '@/composables/useRecruitmentTime';
-import { recruitmentState, recruitmentLabels, deadlineSummary } from '@/presentation/recruitment';
-import { educationLabel } from '@/data/education';
-import { formatTuition } from '@/presentation/compensation';
 import type { AnnouncementSummary, AnnouncementFilters, JobPosition } from '@/types/api';
 import { defineComponent } from "vue";
 import type { DeepReadonly } from "vue";
@@ -81,15 +54,11 @@ import { announcementEmptyState } from '@/presentation/announcementStates';
 import { useRelaxedSearchSuggestions } from '@/composables/useRelaxedSearchSuggestions';
 import AppIcon from '@/components/common/AppIcon.vue';
 import { filtersFromQuery, filtersToQuery } from '@/router/announcementFilters';
-import { formatPosition } from '@/presentation/positions';
-import { formatRecruitDate } from '@/presentation/announcement';
-import { formatLanguages } from '@/presentation/announcement';
-import AnnouncementAudience from './AnnouncementAudience.vue';
-import CompanyImage from '@/components/common/CompanyImage.vue';
+import AnnouncementCard from './AnnouncementCard.vue';
 export default defineComponent({
   name: "demp-announcement",
-  setup() { return { ...useRecruitmentTime(), ...useRelaxedSearchSuggestions(), recruitmentLabels }; },
-  components: { BookmarkScope, BookmarkButton, AppIcon, AnnouncementAudience, CompanyImage },
+  setup() { return { ...useRecruitmentTime(), ...useRelaxedSearchSuggestions() }; },
+  components: { BookmarkScope, BookmarkButton, AppIcon, AnnouncementCard },
   mounted() {
     this.announcementSearchCondition = { ...filtersFromQuery(this.$route?.query), page: 0 };
     this.emitter.on("announcementSearchCondition", this.onSearchCondition);
@@ -140,7 +109,6 @@ export default defineComponent({
     showAllRecruitment() { this.$router.push({ path: '/', query: filtersToQuery({ ...this.announcementSearchCondition, recruitmentStatus: '' }) }); },
     loginToSave(id: number) { this.$router.push({ path: '/login', query: { redirect: bookmarkReturnPath(this.$route?.fullPath || '/', id) } }); },
     consumeSaveIntent() { const query = { ...this.$route.query }; delete query.saveAnnouncement; this.$router.replace({ path: this.$route.path, query }); },
-    educationLabel, formatTuition, recruitmentState, deadlineSummary,
     onVisibilityChange() { if (document.visibilityState === 'visible') this.refreshRecruitment(); },
     async refreshRecruitment() {
       if (this.loading || this.refreshing) return;
@@ -177,7 +145,6 @@ export default defineComponent({
       const type = this.announcementSearchCondition.announcementType;
       this.$router.push({ path: '/', query: type ? { type } : {} });
     },
-    formatLanguages, formatPosition, formatRecruitDate,
     onSearchCondition(condition: AnnouncementFilters) {
       this.announcementSearchCondition = { ...condition, page: 0 };
       this.notices = [];
@@ -262,29 +229,4 @@ export default defineComponent({
 .results-heading { flex-wrap: wrap; gap: 8px 12px; }
 .announcement-order { display: flex; align-items: center; gap: 8px; color: var(--meta); font-size: var(--text-footnote); }
 .announcement-order select { width: 150px; background-color: transparent; color: var(--primary); font-size: var(--text-subhead); font-weight: 500; }
-.job-card { position: relative; min-width: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-.job-card:active { transform: scale(.985); }
-.job-card-content { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 18px; }
-.job-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 48px; }
-.item-image-box { flex: 0 0 56px; width: 56px; height: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--logo-tile); }
-.item-image-box :deep(.job-image-fallback) { font-size: 15px; letter-spacing: -.5px; }
-.job-card-identity { min-width: 0; overflow-wrap: anywhere; }
-.job-company { font-size: var(--text-callout); font-weight: 600; line-height: 1.4; }
-.job-position { display: block; margin-top: 1px; color: var(--muted); font-size: var(--text-footnote); line-height: 1.5; }
-/* The save control sits in the corner; its error message, when present, stays in the reading order. */
-.bookmark-control { display: contents; }
-.bookmark-control :deep(.bookmark-button) { position: absolute; top: 14px; right: 12px; width: 44px; padding: 0; background: transparent; }
-.bookmark-control :deep(.bookmark-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.notice-title { font-size: var(--text-body); font-weight: 700; line-height: 1.45; letter-spacing: -.015em; overflow-wrap: anywhere; }
-.announcement-audience { margin: 0; }
-.job-stack { color: var(--muted); font-size: var(--text-subhead); line-height: 1.5; overflow-wrap: anywhere; }
-.education-card-facts { overflow-wrap: anywhere; }
-.job-card-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; color: var(--meta); font-size: var(--text-footnote); line-height: 1.5; }
-/* The deadline is the one fact people act on, so it alone gets a filled shape and its own line. */
-.job-card-facts::before { content: ""; order: -1; flex-basis: 100%; }
-.job-deadline { order: -2; padding: 4px 11px; border-radius: var(--radius-pill); background: var(--neutral-soft); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.job-deadline.is-urgent { background: var(--danger-soft); color: var(--danger); }
-@media (hover: hover) { .job-card:hover { box-shadow: var(--shadow-float); } }
-@media (max-width: 640px) { .job-card-content { gap: 10px; padding: 16px; } }
-@media (prefers-reduced-motion: reduce) { .job-card:active { transform: none; } }
 </style>

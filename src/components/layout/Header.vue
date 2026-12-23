@@ -57,10 +57,10 @@ export default defineComponent({
 .site-header { position: sticky; top: 0; z-index: 30; }
 /* The glass lives on a pseudo-element: a filter on the header itself would capture the fixed tab bar. */
 .site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; border-bottom: 1px solid var(--glass-line); background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); }
-.header-inner { display: flex; align-items: center; gap: 28px; max-width: 1184px; min-height: var(--bar-height); margin: 0 auto; padding: 4px 32px; }
+.header-inner { display: flex; align-items: center; gap: 28px; max-width: calc(var(--page-wide) + 64px); min-height: var(--bar-height); margin: 0 auto; padding: 4px 32px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--ink); font-size: var(--text-title-3); font-weight: 700; letter-spacing: -.03em; }
-.brand-mark { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--primary-fill); color: var(--on-fill); font-size: 18px; line-height: 1; }
-.brand-mark span { position: absolute; right: 4px; bottom: 4px; width: 5px; height: 5px; border-radius: 2px; background: currentColor; opacity: .6; }
+.brand-mark { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radius-tiny); background: var(--primary-fill); color: var(--on-fill); font-size: var(--text-body); line-height: 1; }
+.brand-mark span { position: absolute; right: 4px; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .6; }
 .primary-nav { display: flex; gap: 4px; }
 .primary-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); color: var(--muted); font-size: var(--text-subhead); font-weight: 600; white-space: nowrap; }
 .primary-nav a svg { display: none; }
@@ -72,8 +72,8 @@ export default defineComponent({
 @media (hover: hover) { .primary-nav a:hover, .account-link:hover { background: var(--primary-soft); } }
 @media (max-width: 760px) {
   .header-inner { gap: 8px; padding: 4px 16px; }
-  .primary-nav { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100% - 32px)); padding: 4px; border: 1px solid var(--glass-line); border-radius: 30px; background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); box-shadow: var(--shadow-float); transform: translateX(-50%); }
-  .primary-nav a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; height: 48px; padding: 0 4px; border-radius: 26px; font-size: var(--text-caption); line-height: 1.2; }
+  .primary-nav { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100% - 32px)); padding: 4px; border: 1px solid var(--glass-line); border-radius: var(--radius-pill); background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); box-shadow: var(--shadow-float); transform: translateX(-50%); }
+  .primary-nav a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; height: 48px; padding: 0 4px; border-radius: var(--radius-pill); font-size: var(--text-caption); line-height: 1.2; }
   .primary-nav a svg { display: block; }
   .primary-nav a[aria-current="page"] { background: var(--primary-soft); }
   .account-link { justify-content: center; min-width: 44px; padding: 0; }

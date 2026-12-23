@@ -13,7 +13,7 @@
     <div class="answer-composer">
       <h3>답변 작성</h3><MarkdownEditor id="answer" label="답변 본문" :model-value="body" :disabled="saving" @update:model-value="setBody" />
       <p v-if="saveError" role="alert" class="form-error">{{ saveError }}</p>
-      <div class="form-actions"><button class="button button-primary" type="submit" :disabled="saving" @click="submitAnswer">{{ saving ? '저장 중…' : '댓글 달기' }}</button></div>
+      <div class="form-actions"><button class="button button-primary" type="submit" :disabled="saving" @click="submitAnswer">{{ saving ? '저장 중…' : '답변 등록' }}</button></div>
     </div>
   </template></section>
 </template>

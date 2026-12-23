@@ -27,6 +27,6 @@ function update(index: number, key: keyof RecruitmentRole, value: string) {
 </script>
 <style scoped>
 .recruitment-facts { border: 0; padding: 0; margin: 24px 0; min-width: 0; }
-.role-fields { min-width: 0; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin: 16px 0; }
+.role-fields { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 16px; margin: 16px 0; }
 textarea { width: 100%; resize: vertical; }
 </style>

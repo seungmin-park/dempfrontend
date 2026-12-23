@@ -135,7 +135,7 @@ test('답변 20개 조회 후 더 보기와 단건 저장을 함께 진행한다
   await page.locator('[data-test="answer-load-more"]').click();
   await expect.poll(() => moreStarted).toBe(true);
   await page.locator('#answer').fill('추가 답변');
-  await page.getByRole('button', { name: '댓글 달기' }).click();
+  await page.getByRole('button', { name: '답변 등록' }).click();
   await expect(page.locator('.question-answer')).toHaveCount(21);
   await expect(page.locator('#answer')).toHaveValue('');
   releaseMore();
@@ -203,7 +203,7 @@ test('회원가입부터 공고·질문·답변의 별도 재조회까지', asyn
   await page.locator('.question-list-title').click();
   await expect(page.getByText('질문 본문')).toBeVisible();
   await page.locator('#answer').fill('별도 조회 답변');
-  await page.getByRole('button', { name: '댓글 달기' }).click();
+  await page.getByRole('button', { name: '답변 등록' }).click();
   await expect(page.getByText('별도 조회 답변')).toBeVisible();
   await page.reload();
   await expect(page.getByText('질문 본문')).toBeVisible();
@@ -285,10 +285,10 @@ test('늦게 도착한 이전 검색 결과가 새 결과를 덮지 않는다', 
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ content: questions, number: 0, last: true }) });
   });
   await page.goto('/question');
-  await page.getByPlaceholder('제목, 내용으로 검색하세요').fill('이전');
+  await page.getByPlaceholder('질문 검색').fill('이전');
   await page.getByRole('button', { name: '검색' }).click();
   await expect.poll(() => Boolean(releaseOld)).toBe(true);
-  await page.getByPlaceholder('제목, 내용으로 검색하세요').fill('최신');
+  await page.getByPlaceholder('질문 검색').fill('최신');
   await page.getByRole('button', { name: '검색' }).click();
   await expect(page.locator('.question-list-title')).toHaveText('최신 질문');
   releaseOld();

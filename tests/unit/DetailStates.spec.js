@@ -5,7 +5,7 @@ import AnnouncementDetail from '@/components/announcement/AnnouncementDetail.vue
 import QuestionDetail from '@/components/question/QuestionDetail.vue';
 import QuestionAnswer from '@/components/question/QuestionAnswer.vue';
 import AnnouncementList from '@/components/announcement/AnnouncementList.vue';
-import AnnouncementScroll from '@/components/announcement/AnnouncementScroll.vue';
+import AnnouncementReturn from '@/components/announcement/AnnouncementReturn.vue';
 import { router } from '@/router';
 vi.mock('axios');
 vi.mock('@/api/bookmarks', () => ({ getBookmarkStatus: vi.fn().mockResolvedValue({ data: { savedIds: [] } }), setAnnouncementSaved: vi.fn() }));
@@ -52,10 +52,8 @@ it('공고 상세로 이동하고 목록으로 돌아와도 검색 조건을 유
   await flushPromises();
   await list.get('.job-card').trigger('click');
   expect(opts.global.mocks.$router.push).toHaveBeenCalledWith({ path: '/detail/8', query: route.query });
-  axios.get.mockResolvedValue({ data: [] });
-  const sidebar = mount(AnnouncementScroll, opts);
-  await flushPromises();
-  await sidebar.get('.anncoucement-scroll-history').trigger('click');
+  opts.global.mocks.$router.resolve ??= location => ({ fullPath: location.path });
+  await mount(AnnouncementReturn, opts).get('button').trigger('click');
   expect(opts.global.mocks.$router.push).toHaveBeenLastCalledWith({ path: '/', query: route.query });
 });
 it('알 수 없는 URL도 404 화면으로 연결한다', () => {

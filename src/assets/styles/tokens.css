@@ -51,7 +51,6 @@
 
   /* Company logos are drawn for white, so their tile keeps one color in both appearances. */
   --logo-tile: #ffffff;
-  --logo-ink: #55555c;
 
   /* Type: iOS text styles in rem so they follow the reader's text size. */
   --text-caption: .75rem;
@@ -63,11 +62,22 @@
   --text-title-2: 1.375rem;
   --text-title-1: 1.75rem;
   --text-large-title: 2.125rem;
+  --text-display: 4.5rem;
 
+  /*
+   * Shape: controls on the page background are pills; fields inside a card use control.
+   * Panels sit inside or float over cards; tiny is for marks and inline code.
+   */
+  --radius-tiny: 6px;
   --radius-small: 10px;
   --radius-control: 12px;
+  --radius-panel: 16px;
   --radius-card: 20px;
   --radius-pill: 999px;
+
+  /* Page widths: wide for lists and tables, reading for one column of text or a form. */
+  --page-wide: 1120px;
+  --page-reading: 820px;
 
   --ease: cubic-bezier(.32, .72, 0, 1);
 
