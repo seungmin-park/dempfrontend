@@ -5,7 +5,7 @@
 .discovery-filters { margin-bottom: 20px; }
 .discovery-modes { display: flex; width: fit-content; max-width: 100%; gap: 2px; margin-bottom: 12px; padding: 2px; border-radius: var(--radius-pill); background: var(--field); }
 .discovery-modes label { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 20px; border-radius: var(--radius-pill); color: var(--muted); font-size: var(--text-subhead); font-weight: 500; cursor: pointer; }
-.discovery-modes label.active { background: var(--segment); color: var(--ink); font-weight: 600; box-shadow: 0 1px 4px rgb(0 0 0 / .12); }
+.discovery-modes label.active { background: var(--segment); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-segment); }
 .discovery-modes label:focus-within:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .discovery-modes input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 

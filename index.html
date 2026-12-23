@@ -8,6 +8,10 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <script>
+      // Applies the saved theme before the first paint; src/composables/useThemePreference.ts owns it afterwards.
+      try { var theme = localStorage.getItem('demp:theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (error) { /* storage blocked */ }
+    </script>
     <title>DEMP</title>
   </head>
   <body>

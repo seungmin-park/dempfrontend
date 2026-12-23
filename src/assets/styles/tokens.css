@@ -1,50 +1,57 @@
 /*
  * Theme tokens. Components use these names only; no screen owns its own color.
  * The accent keeps DEMP's navy hue; neutrals and spacing follow Apple's grouped-list look.
+ * light-dark(light, dark) follows color-scheme: the system by default, or the theme chosen in the header.
  * tests/unit/ThemeContrast.spec.js checks every text pair in both appearances.
  */
 :root {
   color-scheme: light dark;
 
   /* Surfaces: the page is the canvas, content sits on surfaces, inputs are recessed fields. */
-  --canvas: #f2f2f7;
-  --surface: #ffffff;
-  --field: #e9e9ee;
-  --elevated: #ffffff;
-  --line: #dcdce1;
+  --canvas: light-dark(#f2f2f7, #000000);
+  --surface: light-dark(#ffffff, #1c1c1e);
+  --field: light-dark(#e9e9ee, #2c2c2f);
+  --elevated: light-dark(#ffffff, #2c2c2e);
+  --line: light-dark(#dcdce1, #3a3a3d);
 
   /* Text */
-  --ink: #1d1d1f;
-  --muted: #55555c;
-  --meta: #62626a;
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#55555c, #b4b4bb);
+  --meta: light-dark(#62626a, #a1a1a8);
 
   /* Accent: primary is for text and icons, primary-fill sits behind on-fill text. */
-  --primary: #1a5c8e;
-  --primary-dark: #14496f;
-  --primary-fill: #1f659b;
-  --primary-fill-hover: #184f79;
-  --primary-soft: #e3eef7;
+  --primary: light-dark(#1a5c8e, #7dbbea);
+  --primary-dark: light-dark(#14496f, #a5d1f2);
+  --primary-fill: light-dark(#1f659b, #2a71aa);
+  --primary-fill-hover: light-dark(#184f79, #245f8f);
+  --primary-soft: light-dark(#e3eef7, #1b3448);
   --on-fill: #ffffff;
-  --focus: #2f7fc0;
+  --focus: light-dark(#2f7fc0, #5aa5de);
 
   /* Status: always paired with text. */
-  --danger: #b3261e;
-  --danger-fill: #c5302a;
-  --danger-soft: #fdecea;
-  --success: #17653a;
-  --success-soft: #e0f4e7;
-  --info: #1c4f94;
-  --info-soft: #e2ecfb;
-  --learn: #63319b;
-  --learn-soft: #f0e8fa;
-  --neutral-soft: #ededf1;
+  --danger: light-dark(#b3261e, #ff8a80);
+  --danger-fill: light-dark(#c5302a, #c5352e);
+  --danger-soft: light-dark(#fdecea, #43201e);
+  --success: light-dark(#17653a, #7fd7a0);
+  --success-soft: light-dark(#e0f4e7, #17351f);
+  --info: light-dark(#1c4f94, #9cc3f7);
+  --info-soft: light-dark(#e2ecfb, #1c2f4a);
+  --learn: light-dark(#63319b, #d2b3f5);
+  --learn-soft: light-dark(#f0e8fa, #35254a);
+  --neutral-soft: light-dark(#ededf1, #313134);
 
   /* Glass is only for the bars that float above content. */
-  --glass: rgb(249 249 251 / .86);
-  --glass-line: rgb(0 0 0 / .1);
-  --shadow-float: 0 8px 32px rgb(0 0 0 / .14);
-  --shadow-card: 0 1px 2px rgb(0 0 0 / .04);
-  --segment: #ffffff;
+  --glass: light-dark(rgb(249 249 251 / .86), rgb(28 28 30 / .84));
+  --glass-line: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .14));
+  --shadow-float: 0 8px 32px light-dark(rgb(0 0 0 / .14), rgb(0 0 0 / .5));
+  --shadow-card: 0 1px 2px light-dark(rgb(0 0 0 / .04), transparent);
+  --segment: light-dark(#ffffff, #636366);
+  --shadow-segment: 0 1px 4px rgb(0 0 0 / .12);
+  --scrim: rgb(0 0 0 / .4);
+
+  /* Company logos are drawn for white, so their tile keeps one color in both appearances. */
+  --logo-tile: #ffffff;
+  --logo-ink: #55555c;
 
   /* Type: iOS text styles in rem so they follow the reader's text size. */
   --text-caption: .75rem;
@@ -69,46 +76,11 @@
   --dock-space: 0px;
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 @media (max-width: 760px) {
   :root { --dock-space: calc(76px + env(safe-area-inset-bottom, 0px)); }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #000000;
-    --surface: #1c1c1e;
-    --field: #2c2c2f;
-    --elevated: #2c2c2e;
-    --line: #3a3a3d;
-
-    --ink: #f5f5f7;
-    --muted: #b4b4bb;
-    --meta: #a1a1a8;
-
-    --primary: #7dbbea;
-    --primary-dark: #a5d1f2;
-    --primary-fill: #2a71aa;
-    --primary-fill-hover: #245f8f;
-    --primary-soft: #1b3448;
-    --focus: #5aa5de;
-
-    --danger: #ff8a80;
-    --danger-fill: #c5352e;
-    --danger-soft: #43201e;
-    --success: #7fd7a0;
-    --success-soft: #17351f;
-    --info: #9cc3f7;
-    --info-soft: #1c2f4a;
-    --learn: #d2b3f5;
-    --learn-soft: #35254a;
-    --neutral-soft: #313134;
-
-    --glass: rgb(28 28 30 / .84);
-    --glass-line: rgb(255 255 255 / .14);
-    --shadow-float: 0 8px 32px rgb(0 0 0 / .5);
-    --shadow-card: none;
-    --segment: #636366;
-  }
 }
 
 @media (prefers-contrast: more) {

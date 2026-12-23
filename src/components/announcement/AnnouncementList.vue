@@ -266,8 +266,7 @@ export default defineComponent({
 .job-card:active { transform: scale(.985); }
 .job-card-content { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 18px; }
 .job-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 48px; }
-/* Logos are drawn for white, so the tile stays white in both appearances. */
-.item-image-box { flex: 0 0 56px; width: 56px; height: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.item-image-box { flex: 0 0 56px; width: 56px; height: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--logo-tile); }
 .item-image-box :deep(.job-image-fallback) { font-size: 15px; letter-spacing: -.5px; }
 .job-card-identity { min-width: 0; overflow-wrap: anywhere; }
 .job-company { font-size: var(--text-callout); font-weight: 600; line-height: 1.4; }
