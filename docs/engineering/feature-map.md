@@ -85,6 +85,7 @@
 | 검색창과 옆의 선택 상자·버튼 | `main.css`의 `.search-bar`, `.search-field` |
 | 이전 화면으로 가기 | `components/common/BackLink.vue`. 본문 왼쪽 위, `~로 돌아가기` |
 | 목록 속 공고 | `components/announcement/AnnouncementCard.vue`. 홈과 관심 공고가 함께 쓴다 |
+| 버튼으로 펼치는 목록(필터·해시태그·테마) | `main.css`의 `.popover`, `.popover-option`. 화면은 위치와 폭만 정한다. 640px 이하의 필터는 그림자 없이 본문 안에 펼친다 |
 | 화면 폭 | `.page`(목록·표), `.page.page-reading`(읽기·쓰기·계정) |
 | 모서리·글자 크기 | `tokens.css`의 `--radius-*`, `--text-*`. 페이지 배경 위 조작 요소는 알약, 카드 안 입력은 `--radius-control` |
 

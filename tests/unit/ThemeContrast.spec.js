@@ -24,6 +24,7 @@ function contrast(first, second) {
 
 const textPairs = [
   ...['ink', 'muted', 'meta', 'primary', 'danger'].flatMap(text => ['canvas', 'surface', 'field'].map(background => [text, background])),
+  ...['ink', 'meta'].map(text => [text, 'field-raised']),
   ['on-fill', 'primary-fill'], ['on-fill', 'primary-fill-hover'], ['on-fill', 'danger-fill'],
   ['primary', 'primary-soft'], ['danger', 'danger-soft'], ['success', 'success-soft'],
   ['info', 'info-soft'], ['learn', 'learn-soft'], ['muted', 'neutral-soft'],
@@ -41,6 +42,11 @@ test.each(inBothThemes(textPairs))('%s 모드: %s 글자는 %s 배경에서 4.5:
 test.each(inBothThemes([['canvas'], ['surface']]))('%s 모드: 키보드 포커스 표시는 %s 위에서 3:1 이상으로 구분된다', (name, background) => {
   expect(themes[name].focus).toBeDefined();
   expect(contrast(themes[name].focus, themes[name][background])).toBeGreaterThanOrEqual(3);
+});
+
+test.each(inBothThemes([['field', 'surface'], ['field-raised', 'elevated']]))('%s 모드: 입력 칸 %s은 놓인 바탕 %s과 구분된다', (name, field, background) => {
+  expect(themes[name][field]).toBeDefined();
+  expect(contrast(themes[name][field], themes[name][background])).toBeGreaterThanOrEqual(1.15);
 });
 
 test('다크 모드는 라이트 모드와 다른 배경과 글자색을 사용한다', () => {

@@ -9,9 +9,9 @@
     >
       질문하기
     </button>
-    <div v-if="visible" @change="getByHashtags">
+    <div v-if="visible" class="popover" @change="getByHashtags">
       <div v-for="hashtag in hashtags" :key="hashtag">
-        <label :for="hashtag" class="dropdown-item">
+        <label :for="hashtag" class="popover-option">
           <input
             v-model="searchTags"
             type="checkbox"

@@ -9,34 +9,34 @@
     <div ref="filterControls" id="filter-options" class="filter-options" :class="{ 'is-open': mobileOpen }">
       <div class="filter-group" :class="{ 'is-open': openFilter === 'positions' }">
         <button id="positions-filter-button" type="button" class="filter-trigger" :class="{ 'is-active': filters.positions.length }" aria-label="직무·분야" aria-describedby="positions-filter-value" aria-controls="positions-filter-panel" :aria-expanded="openFilter === 'positions'" @click="toggleFilter('positions')"><span>직무·분야</span><span id="positions-filter-value" class="filter-value">{{ filters.positions.length ? `${filters.positions.length}개 선택` : '전체' }}</span><AppIcon name="chevron" :size="15" /></button>
-        <div v-if="openFilter === 'positions'" id="positions-filter-panel" class="filter-popover position-options">
+        <div v-if="openFilter === 'positions'" id="positions-filter-panel" class="popover filter-popover position-options">
           <div class="filter-panel-heading"><strong>직무 선택</strong><button type="button" aria-label="직무·분야 닫기" @click="closeFilter(true)"><AppIcon name="close" :size="16" /></button></div>
           <input aria-label="직무 검색" placeholder="직무 이름으로 찾기" v-model="positionSearch" />
-          <fieldset class="filter-choice-list"><legend class="sr-only">직무 선택</legend><label v-for="position in matchingPositions" :key="position" :class="{ 'is-selected': filters.positions.includes(position) }"><input type="checkbox" :value="position" v-model="filters.positions" @change="commit" /><span>{{ formatPosition(position) }}</span></label></fieldset>
+          <fieldset class="filter-choice-list"><legend class="sr-only">직무 선택</legend><label v-for="position in matchingPositions" class="popover-option" :key="position" :class="{ 'is-selected': filters.positions.includes(position) }"><input type="checkbox" :value="position" v-model="filters.positions" @change="commit" /><span>{{ formatPosition(position) }}</span></label></fieldset>
           <p v-if="!matchingPositions.length" role="status" class="filter-empty">일치하는 직무가 없습니다. 검색어를 바꿔 주세요.</p>
           <p class="filter-hint">선택한 직무 중 하나에 해당하는 공고를 찾습니다.</p>
         </div>
       </div>
       <div class="filter-group" :class="{ 'is-open': openFilter === 'languages' }">
         <button id="languages-filter-button" type="button" class="filter-trigger" :class="{ 'is-active': filters.languages?.length }" aria-label="기술 스택" aria-describedby="languages-filter-value" aria-controls="languages-filter-panel" :aria-expanded="openFilter === 'languages'" @click="toggleFilter('languages')"><span>기술 스택</span><span id="languages-filter-value" class="filter-value">{{ filters.languages?.length ? `${filters.languages.length}개 선택` : '전체' }}</span><AppIcon name="chevron" :size="15" /></button>
-        <div v-if="openFilter === 'languages'" id="languages-filter-panel" class="filter-popover">
+        <div v-if="openFilter === 'languages'" id="languages-filter-panel" class="popover filter-popover">
           <div class="filter-panel-heading"><strong>기술 스택 선택</strong><button type="button" aria-label="기술 스택 닫기" @click="closeFilter(true)"><AppIcon name="close" :size="16" /></button></div>
           <input aria-label="기술 스택 검색" placeholder="기술 이름으로 찾기" v-model="languageSearch" />
-          <div class="technology-filter-groups"><fieldset v-for="group in matchingTechnologyGroups" :key="group.label" class="filter-choice-list"><legend>{{ group.label }}</legend><label v-for="[value,label] in group.items" :key="value" :class="{ 'is-selected': filters.languages?.includes(value) }"><input type="checkbox" :value="value" v-model="filters.languages" @change="commit" /><span>{{ label }}</span></label></fieldset></div>
+          <div class="technology-filter-groups"><fieldset v-for="group in matchingTechnologyGroups" :key="group.label" class="filter-choice-list"><legend>{{ group.label }}</legend><label v-for="[value,label] in group.items" class="popover-option" :key="value" :class="{ 'is-selected': filters.languages?.includes(value) }"><input type="checkbox" :value="value" v-model="filters.languages" @change="commit" /><span>{{ label }}</span></label></fieldset></div>
           <p v-if="!matchingTechnologyGroups.length" role="status" class="filter-empty">일치하는 기술이 없습니다. 검색어를 바꿔 주세요.</p>
           <p class="filter-hint">선택한 기술 중 하나를 사용하는 공고를 찾습니다.</p>
         </div>
       </div>
       <div class="filter-group" :class="{ 'is-open': openFilter === 'status' }">
         <button id="status-filter-button" type="button" class="filter-trigger" :class="{ 'is-active': filters.recruitmentStatus }" aria-label="모집 상태" aria-describedby="status-filter-value" aria-controls="status-filter-panel" :aria-expanded="openFilter === 'status'" @click="toggleFilter('status')"><span>모집 상태</span><span id="status-filter-value" class="filter-value">{{ recruitmentStatuses[filters.recruitmentStatus || ''] }}</span><AppIcon name="chevron" :size="15" /></button>
-        <div v-if="openFilter === 'status'" id="status-filter-panel" class="filter-popover">
-          <fieldset class="filter-choice-list"><legend class="sr-only">모집 상태 선택</legend><label v-for="(label,value) in recruitmentStatuses" :key="value" :class="{ 'is-selected': filters.recruitmentStatus === value }"><input type="radio" name="recruitment-status" :value="value" v-model="filters.recruitmentStatus" @change="selectStatus" /><span>{{ label }}</span></label></fieldset>
+        <div v-if="openFilter === 'status'" id="status-filter-panel" class="popover filter-popover">
+          <fieldset class="filter-choice-list"><legend class="sr-only">모집 상태 선택</legend><label v-for="(label,value) in recruitmentStatuses" class="popover-option" :key="value" :class="{ 'is-selected': filters.recruitmentStatus === value }"><input type="radio" name="recruitment-status" :value="value" v-model="filters.recruitmentStatus" @change="selectStatus" /><span>{{ label }}</span></label></fieldset>
         </div>
       </div>
       <select v-if="filters.announcementType === 'EDU'" aria-label="교육비" v-model="filters.tuition" @focus="closeFilter()" @change="commit"><option value="">교육비 전체</option><option value="FREE">무료</option><option value="PAID">유료</option></select>
       <div v-else class="filter-group" :class="{ 'is-open': openFilter === 'career' }">
         <button id="career-filter-button" type="button" class="filter-trigger" :class="{ 'is-active': filters.career }" aria-label="내 경력" aria-describedby="career-filter-value" aria-controls="career-filter-panel" :aria-expanded="openFilter === 'career'" @click="toggleFilter('career')"><span>내 경력</span><span id="career-filter-value" class="filter-value">{{ filters.career ? `${filters.career}년` : '조건 없음' }}</span><AppIcon name="chevron" :size="15" /></button>
-        <div v-if="openFilter === 'career'" id="career-filter-panel" class="filter-popover">
+        <div v-if="openFilter === 'career'" id="career-filter-panel" class="popover filter-popover">
           <div class="filter-panel-heading"><strong>내 경력으로 찾기</strong><button type="button" aria-label="내 경력 닫기" @click="closeFilter(true)"><AppIcon name="close" :size="16" /></button></div>
           <p id="career-filter-hint" class="filter-hint">입력한 연차를 지원 대상으로 포함하는 공고를 찾습니다.</p>
           <form class="career-form" novalidate @submit.prevent="applyCareer">
@@ -184,12 +184,9 @@ export default defineComponent({
   min-width: 0;
   max-height: none;
   overflow: visible;
-  padding: 16px;
-  background: var(--elevated);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-float);
 }
+/* A panel with a heading and fields needs more room than a plain list. */
+.filter-popover:has(> .filter-panel-heading) { padding: 16px; }
 .position-options { width: 360px; }
 #status-filter-panel { left: auto; right: 0; width: 240px; }
 #career-filter-panel { left: auto; right: 0; width: 320px; }
@@ -198,14 +195,11 @@ export default defineComponent({
 .filter-panel-heading button:hover { background: var(--primary-soft); }
 .filter-choice-list { display: grid; gap: 4px; max-height: 240px; overflow: auto; overscroll-behavior: contain; margin-top: 12px; padding: 4px; }
 .position-options .filter-choice-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.filter-choice-list label { display: flex; align-items: center; min-height: 44px; padding: 8px; gap: 10px; border-radius: var(--radius-small); cursor: pointer; font-size: var(--text-subhead); white-space: normal; line-height: 1.4; }
-.filter-choice-list label:hover { background: var(--primary-soft); }
 .filter-choice-list input { flex-shrink: 0; margin: 0; }
-.filter-choice-list .is-selected { background: var(--primary-soft); color: var(--primary); }
 .technology-filter-groups { max-height: 280px; overflow: auto; overscroll-behavior: contain; margin-top: 12px; }
 .technology-filter-groups .filter-choice-list { max-height: none; overflow: visible; margin-top: 0; }
 .technology-filter-groups legend { padding: 12px 8px 4px; color: var(--meta); font-size: var(--text-footnote); font-weight: 600; }
-#status-filter-panel .filter-choice-list { margin-top: 0; }
+#status-filter-panel .filter-choice-list { margin-top: 0; padding: 0; }
 .filter-hint, .filter-empty { margin-top: 12px; color: var(--meta); font-size: var(--text-footnote); line-height: 1.6; }
 .filter-empty { color: var(--muted); }
 #career-filter-panel > .filter-hint { margin-top: 0; }
@@ -224,6 +218,7 @@ export default defineComponent({
   .filter-options { gap: 10px; }
   .filter-group, .filter-options > select { flex-basis: 100%; min-width: 0; }
   .filter-popover, .position-options, #status-filter-panel, #career-filter-panel { position: static; width: 100%; margin-top: 8px; padding: 14px; box-shadow: none; background: var(--surface); }
+  .filter-popover input:not([type=radio]):not([type=checkbox]) { background-color: var(--field); }
   .position-options .filter-choice-list { grid-template-columns: 1fr; }
 }
 </style>

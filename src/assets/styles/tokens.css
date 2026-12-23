@@ -7,10 +7,11 @@
 :root {
   color-scheme: light dark;
 
-  /* Surfaces: the page is the canvas, content sits on surfaces, inputs are recessed fields. */
+  /* Surfaces: the page is the canvas, content sits on surfaces, inputs are recessed fields (field-raised on elevated panels). */
   --canvas: light-dark(#f2f2f7, #000000);
   --surface: light-dark(#ffffff, #1c1c1e);
   --field: light-dark(#e9e9ee, #2c2c2f);
+  --field-raised: light-dark(#e9e9ee, #1c1c1e);
   --elevated: light-dark(#ffffff, #2c2c2e);
   --line: light-dark(#dcdce1, #3a3a3d);
 

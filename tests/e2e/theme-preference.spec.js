@@ -10,24 +10,30 @@ const isDark = page => page.evaluate(() => {
   const average = color => color.match(/\d+/g).slice(0, 3).reduce((sum, value) => sum + Number(value), 0) / 3;
   return average(getComputedStyle(document.documentElement).backgroundColor) < 128 && average(getComputedStyle(document.body).color) > 128;
 });
-const themeSelect = page => page.getByLabel('화면 테마');
+const labels = { system: '시스템 설정', light: '라이트', dark: '다크' };
+const themeSelect = page => page.getByRole('button', { name: /^화면 테마/ });
+const expectTheme = (page, theme) => expect(themeSelect(page)).toHaveAccessibleName(`화면 테마: ${labels[theme]}`);
+async function choose(page, theme) {
+  await themeSelect(page).click();
+  await page.getByRole('menuitemradio', { name: labels[theme] }).click();
+}
 
 for (const system of ['light', 'dark']) {
   const other = system === 'light' ? 'dark' : 'light';
   test(`시스템이 ${system}일 때 고른 ${other} 테마는 새로고침과 화면 이동 뒤에도 유지되고 시스템 설정으로 되돌릴 수 있다`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: system });
     await open(page);
-    await expect(themeSelect(page)).toHaveValue('system');
+    await expectTheme(page, 'system');
     await expect.poll(() => isDark(page)).toBe(system === 'dark');
-    await themeSelect(page).selectOption(other);
+    await choose(page, other);
     await expect.poll(() => isDark(page)).toBe(other === 'dark');
     for (const meta of await page.locator('meta[name=theme-color]').all()) await expect(meta).toHaveAttribute('content', other === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(242, 242, 247)');
     await page.reload();
-    await expect(themeSelect(page)).toHaveValue(other);
+    await expectTheme(page, other);
     await expect.poll(() => isDark(page)).toBe(other === 'dark');
     await page.goto('/login');
     await expect.poll(() => isDark(page)).toBe(other === 'dark');
-    await themeSelect(page).selectOption('system');
+    await choose(page, 'system');
     expect(await page.locator('meta[name=theme-color]').evaluateAll(items => items.map(item => item.content))).toEqual(['#f2f2f7', '#000000']);
     await expect.poll(() => isDark(page)).toBe(system === 'dark');
     await page.emulateMedia({ colorScheme: other });
@@ -57,5 +63,9 @@ for (const width of [320, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const boxes = await page.locator('.brand, .header-account > *').evaluateAll(items => items.map(item => item.getBoundingClientRect()).map(({ left, right }) => ({ left, right })).sort((a, b) => a.left - b.left));
     boxes.slice(1).forEach((item, index) => expect(item.left, '상단 요소는 서로 겹치지 않는다').toBeGreaterThanOrEqual(boxes[index].right - 0.5));
+    await themeSelect(page).click();
+    const menu = await page.getByRole('menu', { name: '화면 테마' }).boundingBox();
+    expect(menu.x, '펼친 메뉴는 화면 안에 있다').toBeGreaterThanOrEqual(8); expect(menu.x + menu.width).toBeLessThanOrEqual(width - 8);
+    for (const option of await page.getByRole('menuitemradio').all()) expect((await option.boundingBox()).height).toBeGreaterThanOrEqual(44);
   });
 }
