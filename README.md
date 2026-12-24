@@ -106,11 +106,11 @@ DEV_API_TARGET=http://127.0.0.1:18080 npm run dev
 ```sh
 npm ci
 npx playwright install chromium
-npm run verify -- --headed
+npm run verify
 ```
 
 2026-11-05 기준 단위·컴포넌트 테스트 **383개**와 Playwright E2E **254개**(production·development 빌드, CI와 같은 headless)가 통과했고 타입·lint·build도 성공했습니다. Playwright는 API fixture를 쓰는 화면 흐름 검증입니다. 실제 Spring/H2 서버와 연결한 브라우저에서는 반응 저장·전환·취소 후 재조회까지 따로 확인했습니다. [실행 명령·결과·화면 증거](https://github.com/seungmin-park/demp/blob/main/docs/verification/agent-verification-and-official-docs/README.md)
 
-`npm run verify`는 AST 책임 경계, Vue·TS 타입, 전체 단위 테스트, lint, build, 새 production preview의 E2E를 차례로 실행합니다. 필수 계약이 빠지거나 skip·실패가 있거나 검증 중 소스·빌드가 바뀌면 실패로 처리하고, 결과는 `.verification/`에 남깁니다. 로컬에서는 `--headed`로 화면을 보며, CI에서는 headless로 실행합니다. main 머지에는 `DEMP frontend verify` 통과가 필요합니다. [CI 운영·공식 조사 근거](docs/engineering/ci-and-delivery.md)
+`npm run verify`는 AST 책임 경계, Vue·TS 타입, 전체 단위 테스트, lint, build, 새 production preview의 E2E를 차례로 실행합니다. 필수 계약이 빠지거나 skip·실패가 있거나 검증 중 소스·빌드가 바뀌면 실패로 처리하고, 결과는 `.verification/`에 남깁니다. 브라우저 검증은 로컬과 CI 모두 headless로 실행합니다. main 머지에는 `DEMP frontend verify` 통과가 필요합니다. [CI 운영·공식 조사 근거](docs/engineering/ci-and-delivery.md)
 
 운영 배포는 CI 산출물로 자동 진행하지만, 실사용 트래픽 측정은 아직 하지 않았습니다. 서버 측 H2 성능 수치를 브라우저 렌더링 속도로 해석하지 않습니다. [측정 원본과 제약](https://github.com/seungmin-park/demp/blob/main/docs/verification/measured-query-performance/README.md) · [검증 스킬](.agents/skills/verify-dempfrontend/SKILL.md)

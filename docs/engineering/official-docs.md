@@ -11,7 +11,7 @@
 | TypeScript 6.0.3 | [6.0 릴리스 노트](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html) | strict 타입·6.0 기본값 및 중단 기능 |
 | Vite 8.3.1 | [Vite 가이드](https://vite.dev/guide/) | dev server·build; 최신 8.x 페이지일 수 있음 |
 | Vitest 5.0.2 | [5.0 전환 문서](https://vitest.dev/guide/migration/) | Vite/Node 최소 지원 범위와 테스트 러너 |
-| Playwright 1.63.0 | [Playwright Test 가이드](https://playwright.dev/docs/intro) | headed E2E와 CI. 최신 1.x 페이지일 수 있음 |
+| Playwright 1.63.0 | [Playwright Test 가이드](https://playwright.dev/docs/intro) | headless E2E와 CI. 최신 1.x 페이지일 수 있음 |
 | Tiptap Vue 3.31.3 | [Vue 3 연동](https://tiptap.dev/docs/editor/getting-started/install/vue3) | 공고 본문 작성기. 공식 예시의 Vue CLI 실행 명령은 이 Vite 프로젝트에 적용하지 않음 |
 
 실제 설치 버전은 `npm ci` 이후 `npm ls --depth=0`, 타입/테스트 결과는 `npm run typecheck`, `npm test`로 확인한다. CI의 `node scripts/check-agent-contracts.mjs`는 버전 기록 불일치를 거절한다. 외부 문서의 내용 갱신을 감지하는 검사는 아니다.

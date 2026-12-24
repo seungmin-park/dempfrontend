@@ -21,8 +21,7 @@ Vue 컴포넌트는 props/event와 렌더링 책임으로 검토한다. TS 모�
 ```sh
 asdf exec npm ci
 asdf exec npx playwright install chromium
-asdf exec npm run verify -- --headed
-# CI는 npm run verify
+asdf exec npm run verify
 ```
 
 `verify.mjs`는 경계(probe 포함) → vue-tsc → 전체 Vitest → lint(수정 금지) → build → 새 개발/배포 서버의 Playwright → 결과 계약을 순서대로 실행한다. 실패하면 중단하고 `.verification/summary.json`에 실패 단계와 종료 코드를 남긴다. 각 단계의 로그와 unit/e2e JSON도 같은 폴더에 저장한다. 실행 전에 해당 보고서 폴더를 비워 이전 결과를 재사용하지 않는다.
@@ -55,7 +54,7 @@ workflow의 `defaults.run.shell: bash`는 Git 조회가 실패한 파이프를 �
 
 기존 Playwright는 API fixture를 사용하는 development/production 화면·입력·이동·권한 오류·재조회 계약이다. 실제 Spring DB 영속성과 구분한다. 실제 저장 검증은 별도 backend worktree/버전, 격리 H2, preview의 `DEV_API_TARGET`, 브라우저 origin과 Spring CORS 설정을 확인한 뒤 로그인 → 질문/답변 반응 → 전환/취소 → 새로고침 → 별도 HTTP 조회를 수행한다.
 
-로컬에서는 `AGENTS.md`에 따라 현재 cmux의 보조 터미널과 브라우저에서 실행 과정을 보여준다. 사용자가 Chrome for Testing을 제외하면 로컬 비브라우저 검사와 실제 cmux/Spring 흐름을 실행하고 Playwright fixture는 CI에서 별도로 확인한다. cmux 실제 서버 검증을 fixture 러너 통과로 취급하지 않는다. 자신이 만든 서버만 종료하며 사용자 서버·미커밋 변경은 보존한다.
+로컬 브라우저 검증도 CI처럼 [headless](../../AGENTS.md#브라우저-테스트는-화면에-띄우지-않는다)로 실행한다. 창을 띄우는 옵션은 `playwright.config.js`가 거절한다. 실제 서버 검증을 fixture 러너 통과로 취급하지 않는다. 자신이 만든 서버만 종료하며 사용자 서버·미커밋 변경은 보존한다.
 
 ## CI와 PR
 
@@ -69,9 +68,9 @@ flowchart LR
 
 Actions는 검증한 전체 commit SHA로 고정한다. CI는 `contents: read`, checkout credential 미보관, 15분 제한, 동일 PR/branch의 이전 실행 취소를 사용한다. PR와 main push에 경로 필터를 두지 않는다. 증거는 성공/실패 모두 7일 보관한다. 의존성 설치 전 실패하면 일부 보고서가 없을 수 있으므로 GitHub job 로그도 확인한다.
 
-사용자가 PR·머지를 요청한 작업은 전체 검증과 책임 리뷰 후 기존 서명 설정으로 commit/push하고, 같은 head의 열린 PR을 재사용하거나 main PR을 만든다. 사용자 작업과 분리한 파일만 commit하고 PR을 Codex 작업에 첨부한다. 새 무인 봇·예약 작업은 만들지 않는다.
+구현 요청은 [기본 전달 흐름](../../AGENTS.md#기본-전달-흐름)에 따라 전체 검증, `/common-review`, 변경 범위의 보안 점검 후 기존 서명 설정으로 commit/push하고, 같은 head의 열린 PR을 재사용하거나 main PR을 만든다. 사용자 작업과 분리한 파일만 commit하고 PR을 Codex 작업에 첨부한다. 새 무인 봇·예약 작업은 만들지 않는다.
 
-main 보호: PR 필수, GitHub Actions(app 15368)의 정확한 `DEMP frontend verify` 필수, 최신 main 필수, 관리자도 적용, 강제 push·삭제 금지, 대화 해결 필수. 개인 저장소의 승인 인원은 0명이며 승인 리뷰와 자동 검사는 별개다. 저장소의 native auto-merge와 squash를 활성화하고 `gh pr merge <번호> --auto --squash --match-head-commit <전체 SHA>`로 해당 PR에 적용한다. `--admin`이나 main 직접 push로 보호를 우회하지 않는다. 머지 상태·merge SHA·그 main CI를 실제 확인한 뒤 완료한다. 설정은 저장소 외부 상태이므로 다음 전달 때 다시 조회한다.
+main 보호: PR 필수, GitHub Actions(app 15368)의 정확한 `DEMP frontend verify` 필수, 최신 main 필수, 관리자도 적용, 강제 push·삭제 금지, 대화 해결 필수. 개인 저장소의 승인 인원은 0명이며 승인 리뷰와 자동 검사는 별개다. 저장소의 native auto-merge와 squash를 활성화하고 `gh pr merge <번호> --auto --squash --match-head-commit <전체 SHA>`로 해당 PR에 적용한다. `--admin`이나 main 직접 push로 보호를 우회하지 않는다. 머지 상태·merge SHA·그 main CI와 `DEMP frontend CD` 결과를 실제 확인한 뒤 완료한다. 설정은 저장소 외부 상태이므로 다음 전달 때 다시 조회한다.
 
 ## 공식 조사 근거
 
