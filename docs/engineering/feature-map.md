@@ -1,18 +1,18 @@
 # 기능 지도
 
-질문 조회수: 상세 진입은 `viewQuestion`으로 집계하며, 편집 입력 복원은 `getQuestionDetail`의 `recordView=false`로 순수 조회한다. 서버 응답의 hits만 표시한다. API 계약/상세 렌더링 테스트와 실제 cmux/Spring의 진입·새로고침·편집·목록 재조회로 검증한다.
+질문 조회수: 상세 진입은 `viewQuestion`으로 집계하며, 편집 입력 복원은 `getQuestionDetail`의 `recordView=false`로 순수 조회한다. 서버 응답의 hits만 표시한다. API 계약/상세 렌더링 테스트와 headless 브라우저/Spring의 진입·새로고침·편집·목록 재조회로 검증한다.
 
 | 기능 | 사용자 경로 | UI 상태 소유자 | 검증 |
 |---|---|---|---|
-| 질문·답변 반응 | `/questions/-1` → 추천/비추천 → 새로고침 | `useContentReaction` (readonly 상태·선택 명령) | 타입 부정 계약/Vitest/개발·배포 Playwright + 현재 세션 실제 Spring 브라우저 |
+| 질문·답변 반응 | `/questions/-1` → 추천/비추천 → 새로고침 | `useContentReaction` (readonly 상태·선택 명령) | 타입 부정 계약/Vitest/개발·배포 Playwright + 실제 Spring/headless 브라우저 |
 | 답변 페이지·단건 저장 | 질문 상세 → 첫 20건 → 더 보기·작성 → 저장 → 새로고침 | `useQuestionAnswers` (readonly 목록·커서·입력·요청 세대) | 공개 상태/컴포넌트 테스트 + 두 Playwright 프로젝트 + 실제 Spring 화면 |
-| 태그 입력·선택 필터 | 질문 작성/편집 → 태그 추가·삭제, 상세 태그 → 목록 → 조건 해제 | `Hashtags` 입력 상태, 목록 필터의 원본은 route query | Vitest·CI 반응형 회귀 + 현재 cmux의 실제 클릭·간격 assertion |
+| 태그 입력·선택 필터 | 질문 작성/편집 → 태그 추가·삭제, 상세 태그 → 목록 → 조건 해제 | `Hashtags` 입력 상태, 목록 필터의 원본은 route query | Vitest·CI 반응형 회귀 + headless 브라우저의 실제 클릭·간격 assertion |
 | 본인 질문 편집 | `/questions/:questionId` → 편집 → `/questions/:questionId/edit` → 저장·재조회 | `QuestionWrite` 조회/입력/저장 및 요청 세대, 서버가 작성자 권한 소유 | Vitest·CI development/production fixture + 실제 Spring/H2 저장·반응 보존 |
-| 관리자 footer | 비회원·일반회원 숨김 → 서버 `/api/admin/me` 성공 후 표시 → 로그아웃 숨김 | `useAdminAccess` readonly 판정, 서버가 최종 관리자 권한 소유 | `AppAdminAccess.spec.js` 지연 응답 포함 + 실제 cmux 세 역할 |
-| 채용 고용 형태 | 관리자 등록/수정 → 미확인·정규직·계약직·두 인턴 선택 → 목록·상세 재조회 | `AdminAnnouncementEditor` 입력, 서버 Announcement 상태 규칙, `AnnouncementAudience` 공통 표현 | 단위·CI fixture + 실제 cmux 저장/조회; backend 실제 MySQL 25 assertions |
-| 기술 스택·변경 이력 | 전체 선택 칩 클릭 → 저장/재조회, 이력 보기 → 날짜/작성자/상태·제목 | 기존 native checkbox와 관리자 editor; history는 서버 순서 그대로 표현 | 단위·CI 반응형 회귀 + cmux 320/390/1440px 치수/화면 |
-| 공고 검색 필터 | `/` → 직무/기술 검색·선택 → 모집 상태/정확한 경력 → 조건 해제·뒤로 이동 | route query가 적용 조건의 원본, Header가 검색/연차 초안·단일 패널을 소유 | `AnnouncementFilters`/`AnnouncementFilterPanels` + development/production CI + 실제 cmux/Spring 결과·6개 폭 |
-| 공고 카드 밀도·회사/직무 | 목록 → 회사/직무·제목·모집/고용·기술/마감 → click/Enter 상세 → 목록 복귀 | `AnnouncementList` 기존 조회/페이지/상세 이동, card scoped CSS 표현 | `AnnouncementPresentation` + 6개 폭 CI/실제 cmux의 56px 이미지·글자 크기·간격·자연 줄바꿈; [기록](../announcement-card-density.md) |
+| 관리자 footer | 비회원·일반회원 숨김 → 서버 `/api/admin/me` 성공 후 표시 → 로그아웃 숨김 | `useAdminAccess` readonly 판정, 서버가 최종 관리자 권한 소유 | `AppAdminAccess.spec.js` 지연 응답 포함 + headless 브라우저 세 역할 |
+| 채용 고용 형태 | 관리자 등록/수정 → 미확인·정규직·계약직·두 인턴 선택 → 목록·상세 재조회 | `AdminAnnouncementEditor` 입력, 서버 Announcement 상태 규칙, `AnnouncementAudience` 공통 표현 | 단위·CI fixture + headless 브라우저 저장/조회; backend 실제 MySQL 25 assertions |
+| 기술 스택·변경 이력 | 전체 선택 칩 클릭 → 저장/재조회, 이력 보기 → 날짜/작성자/상태·제목 | 기존 native checkbox와 관리자 editor; history는 서버 순서 그대로 표현 | 단위·CI 반응형 회귀 + headless 브라우저 320/390/1440px 치수/화면 |
+| 공고 검색 필터 | `/` → 직무/기술 검색·선택 → 모집 상태/정확한 경력 → 조건 해제·뒤로 이동 | route query가 적용 조건의 원본, Header가 검색/연차 초안·단일 패널을 소유 | `AnnouncementFilters`/`AnnouncementFilterPanels` + development/production CI + headless 브라우저/Spring 결과·6개 폭 |
+| 공고 카드 밀도·회사/직무 | 목록 → 회사/직무·제목·모집/고용·기술/마감 → click/Enter 상세 → 목록 복귀 | `AnnouncementList` 기존 조회/페이지/상세 이동, card scoped CSS 표현 | `AnnouncementPresentation` + 6개 폭 CI/headless 브라우저의 56px 이미지·글자 크기·간격·자연 줄바꿈; [기록](../announcement-card-density.md) |
 | 목록 복귀·남은 시간·결과 없음 | 목록 스크롤 → 상세 → 뒤로/검색 결과로 돌아가기 → 같은 페이지·공고 포커스; 마감 '오늘 18:00'·'N일 남음'; 빈 결과의 '○○ 빼고 보기' | `router/listReturn`(history 항목별 기록), `AnnouncementList` 복원, `deadlineSummary`, `useRelaxedSearchSuggestions`(size 1 확인·요청 세대) | 단위 + `announcement-return`·`announcement-empty-relaxation` E2E; [기록](../plans/announcement-discovery-continuity-and-comparison.md) |
 | 상세 지원 준비·최근 본 공고 | 상세 핵심 조건 `<dl>`·따라오는 지원 바·링크 복사·마감 `.ics`·기술 태그 면접 질문 → 목록 위 최근 본 공고 | `AnnouncementDetail` 표시(현재 모집 상태는 `recruitmentState`가 정하고 `AnnouncementAudience` 배지 줄 slot에 배지로 표시), `deadlineCalendar`, `RelatedQuestionLinks`, `useRecentAnnouncements`(계정별 localStorage) | 단위 + `announcement-detail-actions`·`announcement-return` E2E |
 | 관심 공고 비교 | `/mypage?tab=saved` → 비교에 담기(최대 4) → `/compare?ids=` → 새로고침·열 빼기·돌아가기 | MyPage가 `?compare=` 소유, `SavedAnnouncements` props/event, `useAnnouncementComparison`(열별 조회·404/실패 구분), `comparisonRows` | 단위 + `announcement-compare` E2E |
@@ -30,11 +30,11 @@
 
 전제: local Spring/H2 + Vite 개발 서버 + 일반 회원 로그인. 안정적인 selector는 `button[aria-label^="추천"]`, `button[aria-label^="비추천"]`, `aria-pressed`다. 같은 버튼을 다시 눌러 취소하고 새로고침 후 유지되는지 확인한다. 저장 실패에는 오류 안내와 재시도가 필요하다.
 
-`npm run verify -- --headed`는 화면·상태 단위 테스트, 타입·경계·lint·build와 API fixture를 이용한 development/production 브라우저 흐름을 실행한다. 예상하지 않은 Vue 경고는 단위·브라우저 검사 모두 실패이며, 각 브라우저 흐름의 빈 경고 수집 증거를 확인한다. 실제 Spring 저장은 사용자가 지정한 현재 세션의 브라우저에서 별도로 검증한다. 구체적인 시작·종료·근거: `.agents/skills/verify-dempfrontend/SKILL.md`, [CI 운영](ci-and-delivery.md), 백엔드 지도: [DEMP 기능 지도](https://github.com/seungmin-park/demp/blob/main/docs/engineering/feature-map.md).
+`npm run verify`는 화면·상태 단위 테스트, 타입·경계·lint·build와 API fixture를 이용한 development/production 브라우저 흐름을 실행한다. 예상하지 않은 Vue 경고는 단위·브라우저 검사 모두 실패이며, 각 브라우저 흐름의 빈 경고 수집 증거를 확인한다. 실제 Spring 저장은 headless 브라우저에서 별도로 검증한다. 구체적인 시작·종료·근거: `.agents/skills/verify-dempfrontend/SKILL.md`, [CI 운영](ci-and-delivery.md), 백엔드 지도: [DEMP 기능 지도](https://github.com/seungmin-park/demp/blob/main/docs/engineering/feature-map.md).
 
 ## 반응형 간격 검증
 
-320·390·640·768·1024·1440px에서 가로 넘침, 입력 폭, 버튼 간격, 긴 텍스트의 줄바꿈, 짧은 본문의 높이를 확인한다. `npm run verify -- --headed`로 build와 전체 화면 검사를 실행한다. API fixture에 기반한 화면 검증이며 서버 저장 검증이 아니다. 실행 근거와 실제 화면 확인은 [화면 간격 작업 기록](../responsive-spacing-verification.md)에 있다.
+320·390·640·768·1024·1440px에서 가로 넘침, 입력 폭, 버튼 간격, 긴 텍스트의 줄바꿈, 짧은 본문의 높이를 확인한다. `npm run verify`로 build와 전체 화면 검사를 실행한다. API fixture에 기반한 화면 검증이며 서버 저장 검증이 아니다. 실행 근거와 실제 화면 확인은 [화면 간격 작업 기록](../responsive-spacing-verification.md)에 있다.
 
 ## 계정별 로그인 제한
 
@@ -44,7 +44,7 @@
 
 ## 마이페이지
 
-`/mypage` → `MyPage` → `useMemberAccount` → `members` API. 로그인 아이디/회원 구분 조회, 닉네임 수정 및 현재 비밀번호 확인 후 변경. 실패 입력 유지, 사용자별 닉네임 초안 복귀, 이전 응답 폐기, 비밀번호 성공 시 비밀 입력/세션 삭제. `MyPage.spec.js`, `member-account.spec.js`를 공용 verify에서 실행한다. 실제 Spring/H2 저장 검증은 별도 cmux 흐름으로 확인한다.
+`/mypage` → `MyPage` → `useMemberAccount` → `members` API. 로그인 아이디/회원 구분 조회, 닉네임 수정 및 현재 비밀번호 확인 후 변경. 실패 입력 유지, 사용자별 닉네임 초안 복귀, 이전 응답 폐기, 비밀번호 성공 시 비밀 입력/세션 삭제. `MyPage.spec.js`, `member-account.spec.js`를 공용 verify에서 실행한다. 실제 Spring/H2 저장 검증은 별도 headless 브라우저 흐름으로 확인한다.
 
 관리자 진입은 App의 기존 useAdminAccess 검증 결과를 Header props로 전달한다. 헤더는 권한을 판단하거나 별도 API를 호출하지 않는다. 일반 회원은 마이페이지, 서버 확인된 관리자는 별도 `/admin` 링크와 기존 운영 화면을 사용한다. AppAdminAccess와 admin E2E에서 일반 회원/위조 localStorage/로그아웃/지연 응답을 확인한다.
 
@@ -67,7 +67,7 @@
 
 소유자: AnnouncementBookmarkService의 인증 ID·트랜잭션, AnnouncementBookmark/UNIQUE의 회원별 저장, RecruitPeriod/DeadlineMode의 마감 규칙. 프런트 useAnnouncementBookmarks는 저장 상태·연타·응답 경쟁·인증 복귀, useSavedAnnouncements는 내 목록·페이지·해제 복구, API 모듈은 HTTP, Vue는 표현을 맡는다.
 
-검증: BookmarkHttpFlowTest의 실제 Spring/H2 HTTP·commit 재조회·동시성·회원 격리·비공개/삭제; RecruitmentDeadlineServiceTest의 validation·저장·모집 필터; AnnouncementBookmarkRestDocsTest의 MVC·인증·문서. 프런트 SavedAnnouncementsFeature/SavedAnnouncementList/useAnnouncementBookmarks/RecruitmentDeadlineMode 단위 및 saved-announcements.spec.js 개발/배포 fixture 브라우저. 실제 cmux 경로는 별도로 기록하며 테스트 파일 존재만으로 통과를 주장하지 않는다.
+검증: BookmarkHttpFlowTest의 실제 Spring/H2 HTTP·commit 재조회·동시성·회원 격리·비공개/삭제; RecruitmentDeadlineServiceTest의 validation·저장·모집 필터; AnnouncementBookmarkRestDocsTest의 MVC·인증·문서. 프런트 SavedAnnouncementsFeature/SavedAnnouncementList/useAnnouncementBookmarks/RecruitmentDeadlineMode 단위 및 saved-announcements.spec.js 개발/배포 fixture 브라우저. headless 브라우저 경로는 별도로 기록하며 테스트 파일 존재만으로 통과를 주장하지 않는다.
 
 ## 공고 탐색 홈과 공통 테마
 

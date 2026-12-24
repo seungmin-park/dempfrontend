@@ -10,12 +10,41 @@ TDD는 절차 수행이 아니라 구현 전에 사용자에게 보장할 결과
 
 시스템은 사용자의 목적과 맥락을 끝까지 책임진다. 인증·권한 확인·추가 입력·외부 절차·오류 처리로 흐름이 끊기면 원래 위치·검색 조건·선택·작성 내용을 유지하고, 절차 완료 후 원래 작업을 자연스럽게 이어가게 한다. 사용자가 다시 찾거나 다시 입력해야 하는지, 중간 절차를 취소하거나 실패해도 회복할 수 있는지를 설계와 검증에서 확인한다. 로그인·회원가입 복귀는 이 원칙의 한 예시이며 모든 사용자 흐름에 적용한다.
 
-이 저장소는 백엔드와 별도 Git 저장소다. 현재 `package.json`·`.tool-versions`와 [공식 문서](docs/engineering/official-docs.md)를 먼저 확인한다. 질문·답변 반응의 UI 상태와 API 호출 경계는 [기능 지도](docs/engineering/feature-map.md) 및 [설계](docs/engineering/architecture.md)에 적었다. [검증 스킬](.agents/skills/verify-dempfrontend/SKILL.md)을 사용해 `npm test`, `npm run typecheck`, lint, build, headed E2E와 실제 Spring/H2 화면을 각각 확인한다.
+## 기본 전달 흐름
+
+기능 구현·버그 수정·리팩터링 요청의 완료 범위는 아래 끝까지다. 이 요청에는 브랜치 생성, commit, push, PR 생성, 자동 머지와 그 뒤에 이어지는 운영 배포가 이미 승인되어 있다. 단계마다 “커밋할까요?”, “PR 올릴까요?”라고 묻지 않고 이어서 진행한다. 사용자가 “로컬까지만”, “PR까지만”처럼 범위를 좁히면 그 범위를 따른다. 질문·조사·리뷰만 요청한 작업은 파일을 바꾸지 않는다.
+
+```text
+작은 기능 하나 정하기 → 브랜치·worktree → TDD 구현 → PR 전 `npm run verify` 1회
+  → /common-review → 지적 수정·재검증 → 보안 점검
+  → commit·push·PR → 자동 머지 예약 → MERGED·main CI·배포 확인 → 다음 기능
+```
+
+1. **작게 나눈다.** 따로 검증하고 머지할 수 있는 사용자 동작 하나가 PR 하나다. 요청에 기능이 여러 개면 구현 전에 PR 목록으로 나누고, 하나를 머지한 뒤 다음을 시작한다. 여러 기능을 모아 한 번에 PR로 올리지 않는다.
+2. **PR 전에 `/common-review`를 실행한다.** 전체 검증을 통과한 뒤 PR을 만들기 전에 실행하며 생략하지 않는다. 0단계는 모두 고치고, 1단계는 고치거나 보류 이유를 남기고, 2단계는 기록한다. 고친 뒤에는 관련 검증과 리뷰를 다시 하되 최대 3라운드다. 스킬 명령이 없는 도구(Codex 등)는 `~/.claude/skills/common-review/SKILL.md`를 읽고 같은 절차로 리뷰한다. 그 파일도 없으면 PR을 만들지 말고 사용자에게 알린다. 결과의 첫 줄(`공용 봇: 0단계 N · …`)을 PR 본문에 적는다.
+3. **머지 전에 보안을 점검한다.** main 머지는 운영 배포로 이어진다. 이번 변경 범위에 `security-audit` 스킬을 적용하고 발견한 문제를 고친다. 고친 코드에도 2번의 재검증과 재리뷰를 적용한 뒤 자동 머지를 예약한다.
+4. **자동 머지를 예약하고 결과를 확인한다.** 절차와 명령은 [CI·보호된 전달](docs/engineering/ci-and-delivery.md)을 따른다. 예약만 하고 끝내지 않고 `MERGED`, main CI, 그 merge SHA의 `DEMP frontend CD` 결과까지 확인한다. 배포가 실패하거나 정리가 덜 끝나면 다음 기능으로 넘어가지 않고 사용자에게 알린다.
+
+`[사람 확인 필요]` 지적, 3라운드 뒤에도 남은 0단계, 운영 DB 변경처럼 되돌리기 어려운 일이 있으면 멈추고 사용자에게 묻는다.
+
+## 브라우저 테스트는 화면에 띄우지 않는다
+
+사용자는 같은 PC에서 다른 일을 하고 있다. 창이 뜨면 포커스를 빼앗긴다.
+
+- 모든 브라우저 실행은 headless다. Playwright `--headed`·`--ui`·`--debug`, `headless: false`, `open <URL>`, 보이는 cmux·Chrome 창을 쓰지 않는다. 화면 확인은 headless 스크린샷으로 한다.
+- 사용자가 **이번 작업에서** 화면을 보여 달라고 직접 말한 경우만 예외다. 과거 문서나 작업 기록의 headed·cmux 문구는 허락이 아니다.
+- `playwright.config.js`가 창을 띄우는 옵션을 거절한다. `DEMP_ALLOW_VISIBLE_BROWSER=1`은 위 예외일 때만 붙인다.
+- **E2E를 반복 실행하지 않는다.** 구현 중에는 단위 테스트를 쓰고, 화면 동작을 바꿨을 때만 관련 spec 하나를 `npm run build && DEMP_E2E_PORT=5193 DEMP_DEV_E2E_PORT=5194 npx playwright test tests/e2e/<이름>.spec.js --project=development`로 실행한다. 어느 프로젝트를 골라도 `dist/`를 띄우는 서버가 함께 시작되므로 빌드가 필요하고, 포트는 켜져 있는 개발 서버와 겹치지 않게 지정한다. 전체 E2E는 PR 전 `npm run verify`에서 한 번 실행하고, 이후에는 E2E에 영향을 주는 코드를 고쳤을 때만 다시 실행한다. 실패하면 전체를 다시 돌리지 말고 실패한 spec만 조사한다. 문서만 바꾼 작업에는 E2E를 실행하지 않고 CI 결과를 확인한다.
+- 단위 테스트로 확인할 수 있는 동작에 새 E2E를 추가하지 않는다. E2E는 여러 화면을 잇는 핵심 흐름에만 쓴다.
+
+## 저장소 구조와 검증
+
+이 저장소는 백엔드와 별도 Git 저장소다. 현재 `package.json`·`.tool-versions`와 [공식 문서](docs/engineering/official-docs.md)를 먼저 확인한다. 질문·답변 반응의 UI 상태와 API 호출 경계는 [기능 지도](docs/engineering/feature-map.md) 및 [설계](docs/engineering/architecture.md)에 적었다. [검증 스킬](.agents/skills/verify-dempfrontend/SKILL.md)을 사용해 `npm test`, `npm run typecheck`, lint, build, headless E2E를 확인한다. 저장이나 API 계약을 바꿨다면 실제 Spring/H2 흐름도 확인한다.
 
 Vue 표현 컴포넌트는 `setReaction`을 직접 호출하지 않고 `useContentReaction`에 상태 전이를 맡긴다. `npm run check:agent-contracts`는 SFC/TS AST로 이 경계, 직접 HTTP 접근·역참조, 문서/manifest 버전 일치를 검사한다. Vue는 props/event·렌더링·상태/API 경계로, TS 모듈은 공개 계약·책임·의존성 방향으로 검토한다. 변경 코드의 이름과 호출부·직렬화·라우트 계약도 확인한다.
 
 `typecheck`는 strict TS·Vue 템플릿과 인덱스 누락·선택 속성·반환 경로를 검사한다. `build`도 먼저 같은 타입 검사를 실행한다. 앱 TS/Vue에서 명시적 any·ts-ignore·ts-nocheck·ts-expect-error로 오류를 숨기지 않는다. lint가 이를 거절하며 부정 컴파일 사례의 ts-expect-error는 tests/types에만 둔다. 반응 상태는 읽기 전용이며 사용자 선택은 `RECOMMEND`/`DISLIKE`, 취소 `NONE` 결정은 상태 소유자가 맡는다. 단위 테스트와 개발/배포 Playwright에서 예상하지 않은 `[Vue warn]`은 실패다. 경고를 숨기거나 일반 allowlist를 추가하지 말고 실제 prop·등록·데이터·테스트 경계를 고친다. 의도적인 경고 검증만 해당 테스트의 별도 수집기로 확인한다.
 
-기능 변경은 먼저 실행 가능한 실패 테스트를 작성하고, 실제 assertion 실패를 확인한 뒤 최소 변경·전체 검증을 수행한다. 표준 전체 검증은 `npm run verify -- --headed`, CI는 `npm run verify`다. 필수 테스트 누락·skip·실패, 빌드 파일 누락, 실행 중 소스 변경은 완료가 아니다. 로그/결과는 `.verification/`, 보호된 PR 전달은 [CI 운영](docs/engineering/ci-and-delivery.md)을 따른다. 일반 구현 요청으로 commit·자동 머지 권한을 확대하지 않는다.
+기능 변경은 먼저 실행 가능한 실패 테스트를 작성하고, 실제 assertion 실패를 확인한 뒤 최소 변경·전체 검증을 수행한다. 표준 전체 검증은 로컬과 CI 모두 `npm run verify`다. 필수 테스트 누락·skip·실패, 빌드 파일 누락, 실행 중 소스 변경은 완료가 아니다. 로그/결과는 `.verification/`, 보호된 PR 전달은 [CI 운영](docs/engineering/ci-and-delivery.md)을 따른다.
 
-로컬 E2E는 사용자가 지정한 현재 세션에서 러너와 실제 브라우저를 보이게 실행한다. 사용자가 현재 Codex 세션을 지정하면 그 지시를 우선한다. cmux를 지정했다면 호출 `CMUX_WORKSPACE_ID`·`CMUX_SURFACE_ID` 및 `cmux identify --json`으로 대상 workspace를 확인하고 보조 pane/브라우저를 재사용한다. 다른 작업의 서버·pane·미커밋 변경을 건드리지 않는다. API fixture 화면 검증과 실제 Spring/H2 영속성 검증을 구분한다.
+다른 작업의 서버·pane·미커밋 변경을 건드리지 않는다. API fixture 화면 검증과 실제 Spring/H2 영속성 검증을 구분한다.

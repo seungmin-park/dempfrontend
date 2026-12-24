@@ -9,8 +9,7 @@ import { failedTests, renderVerifySummary, stepAnnotation } from './verify-summa
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(root);
-const args = process.argv.slice(2);
-if (args.some(arg => arg !== '--headed')) throw new Error('Only --headed is supported; verify always runs all checks');
+if (process.argv.length > 2) throw new Error('verify takes no options; it always runs every check with a headless browser');
 const reports = join(root, '.verification');
 rmSync(reports, { recursive: true, force: true });
 mkdirSync(reports);
@@ -62,7 +61,7 @@ try {
   summary.build = validateBuild(join(root, 'dist'));
   summary.browserPort = await freePort();
   do { summary.devBrowserPort = await freePort(); } while (summary.devBrowserPort === summary.browserPort);
-  await run('browser', 'npm', ['run', 'test:e2e', '--', ...args], { DEMP_E2E_PORT: String(summary.browserPort), DEMP_DEV_E2E_PORT: String(summary.devBrowserPort) });
+  await run('browser', 'npm', ['run', 'test:e2e'], { DEMP_E2E_PORT: String(summary.browserPort), DEMP_DEV_E2E_PORT: String(summary.devBrowserPort) });
   summary.browser = validateBrowserReport(JSON.parse(readFileSync(join(reports, 'e2e.json'), 'utf8')), manifest);
   assertSource(source, root, ci);
   if (summary.build.sha256 !== validateBuild(join(root, 'dist')).sha256) throw new Error('Build changed during verification');
